@@ -27,4 +27,6 @@ $page->set('headers', [
     'Last-Modified' => gmdate('D, d M Y H:i:s T', $now)
 ]);
 
-return compact('latestRelease', 'latestReleaseTimestamp', 'latestReleaseDaysAgo');
+$icon = fn($name) => $app->assets()->get("icons/svg/{$name}.svg")->content();
+
+return compact('latestRelease', 'latestReleaseTimestamp', 'latestReleaseDaysAgo', 'icon');
