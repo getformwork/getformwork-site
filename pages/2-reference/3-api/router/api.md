@@ -5,5 +5,5 @@ documentation:
         router:
             fqcn: Formwork\Router\Router
             includeInherited: true
-description: 'Handles route matching and URL dispatching.'
+description: 'Registers routes, matches requests against them and generates URIs.'
 ---

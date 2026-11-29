@@ -5,6 +5,6 @@ documentation:
         pageBeforeDuplicateEvent:
             fqcn: Formwork\Pages\Events\PageBeforeDuplicateEvent
             includeInherited: true
-description: 'Event fired before a page duplication starts.'
+description: 'Dispatched before a page is duplicated.'
 ---
 

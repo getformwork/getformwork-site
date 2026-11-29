@@ -5,5 +5,5 @@ documentation:
         field:
             fqcn: Formwork\Fields\Field
             includeInherited: true
-description: 'Represents a single field defined within a scheme.'
+description: 'Represents a field defined in a scheme, with its value and options.'
 ---

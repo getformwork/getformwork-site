@@ -5,5 +5,5 @@ documentation:
         schemes:
             fqcn: Formwork\Schemes\Schemes
             includeInherited: true
-description: 'Collection of available content schemes.'
+description: 'Loads the available schemes and retrieves them by identifier.'
 ---

@@ -5,5 +5,5 @@ documentation:
         Str:
             fqcn: Formwork\Utils\Str
             includeInherited: true
-description: 'String utilities.'
+description: 'Helpers to transform and inspect strings, such as slugs, prefixes and suffixes, case conversion and escaping.'
 ---

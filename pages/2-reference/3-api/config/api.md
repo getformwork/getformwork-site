@@ -5,5 +5,5 @@ documentation:
         config:
             fqcn: Formwork\Config\Config
             includeInherited: true
-description: 'Application configuration settings.'
+description: 'Stores configuration values and reads them with dot notation.'
 ---

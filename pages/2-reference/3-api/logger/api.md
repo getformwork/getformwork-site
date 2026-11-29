@@ -5,5 +5,5 @@ documentation:
         logger:
             fqcn: Formwork\Log\Logger
             includeInherited: true
-description: Logger class for logging messages and errors.
+description: 'Records messages and errors to the configured log handlers.'
 ---

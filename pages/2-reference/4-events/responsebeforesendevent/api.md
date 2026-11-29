@@ -5,6 +5,6 @@ documentation:
         responseBeforeSendEvent:
             fqcn: Formwork\Cms\Events\ResponseBeforeSendEvent
             includeInherited: true
-description: 'Event fired just before the CMS sends the HTTP response; can modify response.'
+description: 'Dispatched just before the HTTP response is sent. Listeners can modify the response.'
 ---
 

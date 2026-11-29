@@ -5,6 +5,6 @@ documentation:
         form:
             fqcn: Formwork\Forms\Form
             includeInherited: true
-description: 'Represents a form: processing, validation and uploaded files.'
+description: 'Processes and validates the data submitted through a form.'
 ---
 

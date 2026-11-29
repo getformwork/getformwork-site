@@ -1,6 +1,8 @@
 ---
 title: 'Events'
-description: "Available events reference."
+description: 'Find all the events dispatched by Formwork, with their properties, to hook into pages, the Panel, routing and responses from plugins.'
+icon: bolt
+highlightSince: 2.4.0
 toc:
     levels:
         - 1
@@ -60,3 +62,4 @@ documentation:
             fqcn: Formwork\Cms\Events\RoutesBeforeLoadEvent
             includeInherited: false
 ---
+Events let a plugin hook into what Formwork does: when a page is saved, before it is rendered, when a user logs in to the Panel, before the response is sent, and so on. A plugin listens to an event by defining a public method whose name starts with `on`, as described in [Event listeners](../../documentation/plugins/#event-listeners). Each event below lists the properties and methods it provides to its listeners.

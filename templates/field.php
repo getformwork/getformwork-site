@@ -24,7 +24,7 @@
         <?php elseif ($type === 'fields'): ?>
             <?php foreach ($data as $alias => ['type' => $type]): ?>
                 <?php if ($isSummary): ?>
-                    <h2 id="<?= strtolower($alias) ?>"><a href="<?= Formwork\Utils\Path::join([$baseUri, strtolower($alias), '/']) ?>"><?= $alias ?></a></h2>
+                    <h2 id="<?= strtolower($alias) ?>"><a href="<?= Formwork\Utils\Path::join([$baseUri, strtolower($alias), '/']) ?>"><?= ucfirst($alias) ?></a></h2>
                     <?php $p = $page->children()->find(fn($page) => $page->slug() === $type) ?>
                     <?php if ($p): ?>
                         <?= $p->description() ?>
@@ -52,18 +52,16 @@
 </div>
 <?php $this->end() ?>
 
-<main>
+<main id="content" tabindex="-1">
     <div class="container">
-        <div class="row">
+        <div class="row docs-layout">
             <div class="col-1-4 show-from-md">
-                <nav class="toc">
-                    <div class="toc-header h6">Table of Contents</div>
-                    <?php $this->insert('_toc', ['content' => $this->block('api'), 'levels' => $page->get('toc.levels', [1, 2, 3])]) ?>
-                </nav>
+                <?php $this->insert('_sidebar', ['plain' => $isSummary, 'content' => $this->block('api'), 'levels' => $page->get('toc.levels', [1, 2, 3])]) ?>
             </div>
             <div class="col-3-4">
                 <article>
                     <?php $this->insert('_page-header') ?>
+                    <?php $this->insert('_toc-inline', ['plain' => $isSummary, 'content' => $this->block('api'), 'levels' => $page->get('toc.levels', [1, 2, 3])]) ?>
                     <?= $this->block('api') ?>
                 </article>
                 <?= $this->insert('_prev-next') ?>

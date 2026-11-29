@@ -5,5 +5,5 @@ documentation:
         Debug:
             fqcn: Formwork\Debug\Debug
             includeInherited: true
-description: 'Debugging tools for dumping variables.'
+description: 'Helpers to dump variables while debugging.'
 ---

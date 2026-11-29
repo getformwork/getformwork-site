@@ -5,5 +5,5 @@ documentation:
         template:
             fqcn: Formwork\Templates\Template
             includeInherited: true
-description: 'Represents a template used to render a page.'
+description: 'Represents the template of a page and renders it with variables.'
 ---

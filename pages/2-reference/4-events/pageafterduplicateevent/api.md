@@ -5,6 +5,6 @@ documentation:
         pageAfterDuplicateEvent:
             fqcn: Formwork\Pages\Events\PageAfterDuplicateEvent
             includeInherited: true
-description: 'Event fired after a page duplication completes.'
+description: 'Dispatched after a page has been duplicated, with the original page and its copy.'
 ---
 

@@ -5,6 +5,6 @@ documentation:
         pageRenderEvent:
             fqcn: Formwork\Pages\Events\PageRenderEvent
             includeInherited: true
-description: 'Event fired during page rendering, before output is generated.'
+description: 'Dispatched before a page is rendered. Listeners can add or change the variables passed to the template.'
 ---
 

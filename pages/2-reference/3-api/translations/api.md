@@ -5,5 +5,5 @@ documentation:
         translations:
             fqcn: Formwork\Translations\Translations
             includeInherited: true
-description: 'Collection of translations for one or more languages.'
+description: 'Loads the translations of all languages and retrieves them.'
 ---

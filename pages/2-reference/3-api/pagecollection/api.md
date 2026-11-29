@@ -5,5 +5,5 @@ documentation:
         pageCollection:
             fqcn: Formwork\Pages\PageCollection
             includeInherited: false
-description: 'Collection of pages with filtering and sorting methods.'
+description: 'Groups pages and filters, sorts and paginates them.'
 ---

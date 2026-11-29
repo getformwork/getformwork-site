@@ -5,5 +5,5 @@ documentation:
         request:
             fqcn: Formwork\Http\Request
             includeInherited: true
-description: 'HTTP request data abstraction.'
+description: 'Gives access to the query, input, files and headers of a request.'
 ---

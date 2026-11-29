@@ -5,5 +5,5 @@ documentation:
         language:
             fqcn: Formwork\Languages\Language
             includeInherited: true
-description: 'Represent a language.'
+description: 'Represents a language with its code, name and native name.'
 ---

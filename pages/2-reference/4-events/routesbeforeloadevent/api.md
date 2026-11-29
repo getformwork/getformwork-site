@@ -5,6 +5,6 @@ documentation:
         routesBeforeLoadEvent:
             fqcn: Formwork\Cms\Events\RoutesBeforeLoadEvent
             includeInherited: true
-description: 'Event fired before CMS routes are loaded; useful to add/modify routes.'
+description: 'Dispatched before the routes of the CMS are loaded, so plugins can add or change routes.'
 ---
 

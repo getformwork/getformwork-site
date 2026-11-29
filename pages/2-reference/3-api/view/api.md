@@ -5,5 +5,5 @@ documentation:
         view:
             fqcn: Formwork\View\View
             includeInherited: true
-description: 'Represents a view, used to render content.'
+description: 'Renders views with their variables, layouts, partials and blocks.'
 ---

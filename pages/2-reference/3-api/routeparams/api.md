@@ -5,6 +5,6 @@ documentation:
         routeParams:
             fqcn: Formwork\Router\RouteParams
             includeInherited: true
-description: 'Container for route parameters extracted during route matching.'
+description: 'Holds the parameters extracted from the route that matched.'
 ---
 

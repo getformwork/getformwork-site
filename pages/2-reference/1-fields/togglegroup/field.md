@@ -1,10 +1,11 @@
 ---
 title: Togglegroup
+icon: toggle-on
 documentation:
     fields:
         togglegroup:
             type: togglegroup
-description: "Group of toggleable options."
+description: "A group of toggle buttons to select a single option, shown side by side instead of in a list."
 screenshot: togglegroup.png
 ---
 
@@ -22,6 +23,24 @@ The value of a **togglegroup** field is a `string`{.type-string} representing th
 | `type`        | `string`{.type-string} | Must be set to `togglegroup` to use this field type.            | `'togglegroup'` |
 | `label`       | `string`{.type-string} | The label displayed above the field.                            | `''`            |
 | `description` | `string`{.type-string} | Optional longer text displayed below the field in smaller size. | `''`            |
-| `default`     | `string`{.type-string} | Default selected option key.                                    | `''`            |
+| `default`     | `mixed`{.type-keyword} | Default selected option key.                                    | `null`          |
 | `options`     | `array`{.type-keyword} | List of available options in the format `key => label`.         | `[]`            |
+| `class`       | `string`{.type-string} | Optional CSS class added to the input element.                  | `''`            |
+| `visible`     | `bool`{.type-bool}     | If `false`, the field is not rendered in the Panel.             | `true`          |
 | `disabled`    | `bool`{.type-bool}     | If `true`, the entire togglegroup will be disabled.             | `false`         |
+
+## Example
+
+```yaml
+fields:
+  alignment:
+    type: togglegroup
+    label: Alignment
+    options:
+      left: Left
+      center: Center
+      right: Right
+    default: center
+```
+
+The value is saved in the frontmatter of the page under the name of the field (`alignment` in this example). Add the field to a section of the `layout` to show it in the Panel.

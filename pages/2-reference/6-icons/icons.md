@@ -1,8 +1,15 @@
 ---
 title: Icons
-description: 'All the icons available in the Formwork Panel and usable in schemes and fields.'
+description: 'See every icon available in the Formwork Panel and find the name to use in the options of your page schemes and fields.'
+icon: file-icons
 ---
-Icons can be used in schemes and fields to visually represent pages, sections, or form elements. You can reference any of these icon names in the `icon` option of a page scheme or field configuration to improve clarity and user experience in the Panel.
+The Panel uses icons for pages, fields and actions. You can choose the icon of:
+
+- a type of page, with the `icon` option of its [page scheme](../../documentation/page-schemes/#options-section);
+- a single page, with the `icon` field in its frontmatter;
+- a field such as `text`, `number`, `select`, `date`, `tags`, `page` or `template`, with its `icon` option (see the [Fields](../fields/) reference).
+
+Use the name shown under each icon. Type in the box to filter the list.
 
 > [!TIP]
-> Click on an icon to copy its name in the clipboard.
+> Click on an icon to copy its name to the clipboard.

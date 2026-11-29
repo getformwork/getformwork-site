@@ -261,6 +261,19 @@ class MakeDoc
             'is-new' => $doc['since'],
         ];
 
+        if ($doc['since']) {
+            $output[] = sprintf('<span class="badge badge-yellow">Since %s</span>', $doc['since']);
+        }
+
+        if ($doc['deprecated']) {
+            $deprecation = $this->splitDeprecationMessage($doc['deprecated']);
+            if ($deprecation['version']) {
+                $output[] = sprintf('<span class="badge badge-red">Deprecated since %s</span>', $deprecation['version']);
+            } else {
+                $output[] = '<span class="badge badge-red">Deprecated</span>';
+            }
+        }
+
         if ($reflection instanceof ReflectionMethod) {
             $className = $context?->getShortName() ?? $reflection->getDeclaringClass()->getShortName();
             $declaringClass = $reflection->getDeclaringClass()->getName();
@@ -334,19 +347,6 @@ class MakeDoc
             $output[] = sprintf('<p>Create a new instance of <code>%s</code></p>', $className);
         } else {
             $output[] = '<p>–</p>';
-        }
-
-        if ($doc['since']) {
-            $output[] = sprintf('<span class="badge badge-yellow">Since %s</span>', $doc['since']);
-        }
-
-        if ($doc['deprecated']) {
-            $deprecation = $this->splitDeprecationMessage($doc['deprecated']);
-            if ($deprecation['version']) {
-                $output[] = sprintf('<span class="badge badge-red">Deprecated since %s</span>', $deprecation['version']);
-            } else {
-                $output[] = '<span class="badge badge-red">Deprecated</span>';
-            }
         }
 
         $output[] = '</div>';

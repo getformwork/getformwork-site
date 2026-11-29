@@ -5,6 +5,6 @@ documentation:
         pageAfterDeleteEvent:
             fqcn: Formwork\Pages\Events\PageAfterDeleteEvent
             includeInherited: true
-description: 'Event fired after a page has been deleted.'
+description: 'Dispatched after a page has been deleted.'
 ---
 

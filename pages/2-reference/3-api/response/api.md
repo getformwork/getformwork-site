@@ -5,6 +5,6 @@ documentation:
         response:
             fqcn: Formwork\Http\Response
             includeInherited: true
-description: 'Base HTTP response class used by controllers and route handlers.'
+description: 'Builds an HTTP response with its content, status and headers.'
 ---
 

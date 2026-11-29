@@ -5,5 +5,5 @@ documentation:
         panel:
             fqcn: Formwork\Panel\Panel
             includeInherited: true
-description: 'Represents Formwork Administration Panel.'
+description: 'Represents the administration Panel and gives access to its services.'
 ---

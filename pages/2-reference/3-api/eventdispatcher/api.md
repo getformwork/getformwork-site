@@ -5,6 +5,6 @@ documentation:
         eventDispatcher:
             fqcn: Formwork\Events\EventDispatcher
             includeInherited: true
-description: 'Dispatches and manages event listeners across the application.'
+description: 'Registers event listeners and dispatches events to them.'
 ---
 

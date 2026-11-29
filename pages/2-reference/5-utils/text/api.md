@@ -5,5 +5,5 @@ documentation:
         Text:
             fqcn: Formwork\Utils\Text
             includeInherited: true
-description: 'Multibyte-safe text processing utilities.'
+description: 'Multibyte-safe helpers to count words, truncate text and estimate reading time.'
 ---

@@ -5,5 +5,5 @@ documentation:
         page:
             fqcn: Formwork\Pages\Page
             includeInherited: true
-description: 'Represents a site page with content and children.'
+description: 'Represents a page with its fields, content, files and children.'
 ---

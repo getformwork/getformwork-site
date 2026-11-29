@@ -1,5 +1,5 @@
 <?php if ($page->get('prevNext', false)): ?>
-    <nav class="prev-next">
+    <nav class="prev-next" aria-label="Previous and next pages">
         <?php if ($prev = $page->siblings()->slice(0, $page->index())->published()->last()): ?>
             <a class="prev-page" href="<?= $prev->uri() ?>">
                 <p>&larr; Previous page</p>

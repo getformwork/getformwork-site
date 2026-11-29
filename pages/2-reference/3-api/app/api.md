@@ -7,5 +7,5 @@ documentation:
             includeInherited: true
             excludeMethods:
                 - plugins
-description: 'The `App` class is the application container and entry point.'
+description: 'Boots the application and gives access to its core services.'
 ---

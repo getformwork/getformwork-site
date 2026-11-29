@@ -5,6 +5,6 @@ documentation:
         panelNavigationLoadedEvent:
             fqcn: Formwork\Panel\Events\PanelNavigationLoadedEvent
             includeInherited: true
-description: 'Event fired when panel navigation structure has been built/loaded.'
+description: 'Dispatched when the navigation of the Panel has been built, so plugins can change its items.'
 ---
 

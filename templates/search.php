@@ -1,6 +1,6 @@
 <?php $this->layout('site') ?>
 
-<main>
+<main id="content" tabindex="-1">
     <div class="container">
         <article>
             <header class="page-header">

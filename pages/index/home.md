@@ -2,7 +2,8 @@
 title: Home
 canonicalRoute: /
 icon: page-home
-heroImage: a-shore-remembered.png
+heroImage: waymarks-panel.png
+heroVideo: waymarks-panel.mp4
 cache:
     time: 3600
 ---

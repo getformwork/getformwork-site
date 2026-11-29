@@ -5,5 +5,5 @@ documentation:
         site:
             fqcn: Formwork\Cms\Site
             includeInherited: true
-description: 'Global site object containing page and metadata.'
+description: 'Represents the site, from which pages, files and users are reached.'
 ---

@@ -5,6 +5,6 @@ documentation:
         pluginManifest:
             fqcn: Formwork\Plugins\PluginManifest
             includeInherited: true
-description: 'Represents a plugin manifest (metadata declared in plugin.yaml).'
+description: 'Holds the metadata declared in the plugin.yaml file of a plugin.'
 ---
 

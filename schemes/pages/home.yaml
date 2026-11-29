@@ -6,9 +6,13 @@ extend: pages.page
 layout:
     sections:
         page:
-            fields: [title, description, content, heroImage]
+            fields: [title, description, content, heroImage, heroVideo]
 
 fields:
     heroImage:
         type: image
         label: Hero Image
+
+    heroVideo:
+        type: file
+        label: Hero Video

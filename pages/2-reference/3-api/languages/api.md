@@ -5,6 +5,6 @@ documentation:
         languages:
             fqcn: Formwork\Languages\Languages
             includeInherited: true
-description: 'Manages available, default and current languages.'
+description: 'Manages the available, default and current languages of the site.'
 ---
 

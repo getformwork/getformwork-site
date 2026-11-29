@@ -5,6 +5,6 @@ documentation:
         role:
             fqcn: Formwork\Users\Role
             includeInherited: true
-description: 'Represents a user role and its capabilities.'
+description: 'Represents a user role and the permissions it grants.'
 ---
 

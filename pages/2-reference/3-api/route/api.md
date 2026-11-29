@@ -5,6 +5,6 @@ documentation:
         route:
             fqcn: Formwork\Router\Route
             includeInherited: true
-description: 'Represents a route and its matching/dispatch configuration.'
+description: 'Defines a route with its path, methods, constraints and action.'
 ---
 

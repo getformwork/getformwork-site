@@ -5,5 +5,5 @@ documentation:
         FileSystem:
             fqcn: Formwork\Utils\FileSystem
             includeInherited: true
-description: 'File and directory operations.'
+description: 'Helpers to read, write, copy, move, delete and list files and directories.'
 ---

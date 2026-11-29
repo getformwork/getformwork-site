@@ -1,59 +1,68 @@
 ---
-title: "Getting started"
-description: "Follow the steps to install Formwork, set up your project, and understand the basics to get your site up and running quickly."
+
+title: 'Getting started'
+description: 'Follow the steps to install Formwork, set up your project, and understand the basics to get your site up and running quickly.'
+icon: sparks
 prevNext: true
 ---
 
-Formwork is a flat-file CMS designed to be fast, flexible, and easy to use, without the need for a database.
+Formwork is a flat-file CMS: your pages are plain Markdown files, your configuration is YAML, and there is no database to install, migrate or back up. Everything lives in a folder you can copy, version with Git and deploy anywhere PHP runs.
 
-This guide will walk you through installing and running Formwork on your local machine or server.
+Even without a database, Formwork comes with a complete administration **Panel** where you and your editors can write pages, upload files, manage users and change settings. With **schemes** you can describe the fields of your content in YAML and let the Panel build the editing forms for you.
+
+This guide takes you from zero to a running site:
+
+1. check the [requirements](#requirements) of your environment;
+2. [install](#installing) Formwork;
+3. [run it](#running-formwork-server) locally, or [configure a web server](#using-a-web-server) for production;
+4. get to know the [folder structure](#folder-structure-overview);
+5. [create your account](#accessing-the-panel) and log in to the Panel.
+
+It should take only a few minutes. When you are done, the [Panel guide](../panel/) shows how to use it, and [Pages and content](../pages-and-content/) explains how content is organized.
 
 ## Requirements
 
-To run Formwork, your server environment must meet the following requirements:
+Formwork runs on any server with PHP and no database. Your environment must provide:
 
 - PHP **8.3** or higher
-- PHP extensions: `dom`, `exif`, `fileinfo`, `filter`, `gd`, `libxml`, `mbstring`, `openssl`, `session`, `tokenizer`, `zip`, `zlib`
+- the PHP extensions `dom`, `exif`, `fileinfo`, `filter`, `gd`, `libxml`, `mbstring`, `openssl`, `session`, `tokenizer`, `zip` and `zlib`
+
+Most hosting providers and PHP distributions enable these by default.
 
 > [!TIP]
-> You can check if your PHP installation meets these requirements by running `php -m` to list loaded extensions.
+> Run `php -v` to check the PHP version and `php -m` to list the loaded extensions.
 
 ## Installing
 
-You can install Formwork in two main ways: using a **prebuilt release** or via the **[Composer](https://getcomposer.org/) package manager**.
+There are two ways to install Formwork. Downloading a **prebuilt release** is the quickest and needs nothing but PHP. Installing with **[Composer](https://getcomposer.org/)** fits better if you manage your projects with it, but requires an extra step to build the Panel assets.
 
-> [!TIP]
-> For most users, the prebuilt release is the easiest way to get started. If you are familiar with Composer and prefer to manage dependencies that way, you can use the Composer method.
+**Recommended**{.badge .badge-green}
 
 ### Downloading a prebuilt GitHub release
 
-- Visit the latest [Formwork release page on GitHub](https://github.com/getformwork/formwork/releases/latest).
-- Download the `formwork-2.x.x.zip` archive.
-- Extract the contents into your project folder or in the webroot of your server (e.g., `htdocs/`, or `www/`).
+1. Open the [latest release on GitHub](https://github.com/getformwork/formwork/releases/latest).
+2. Download the `formwork-2.x.x.zip` archive.
+3. Extract it into your project folder or into the webroot of your server (e.g. `htdocs/` or `www/`).
 
-That's it — Formwork is ready to run. You can now access it from your browser.
+That's it: Formwork is ready to run.
+
+**Advanced**{.badge .badge-purple}
 
 ### Creating a Composer project
 
-If you prefer to manage your installation with [Composer](https://getcomposer.org/), use the following command:
+Run the following command to create a new project:
 
 ```shell
 composer create-project getformwork/formwork
 ```
 
-This will create a new `📂 formwork` directory with a full installation of the CMS.
+This creates a `📂 formwork` directory with a full installation. To use a different directory name, add it at the end of the command:
 
-Once installed, you can open the project in your browser or use the built-in server as described below.
+```shell
+composer create-project getformwork/formwork my-formwork-site
+```
 
-> [!NOTE]
-> Composer will automatically install all PHP dependencies required by Formwork.
-
-> [!TIP]
-> You can specify a different directory by adding the desired path at the end of the command, like this:
->
-> ```shell
-> composer create-project getformwork/formwork my-formwork-site
-> ```
+Then [build the Panel assets](#building-panel-assets), since they are not included in the Composer package.
 
 #### Building Panel assets
 
@@ -63,50 +72,50 @@ Once installed, you can open the project in your browser or use the built-in ser
 - Install [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/)
 - Navigate to the `📂 panel` directory:
 
-    ```shell
-    cd panel
-    ```
+  ```shell
+  cd panel
+  ```
 
 - Install dependencies:
 
-    ```shell
-    pnpm install
-    ```
+  ```shell
+  pnpm install
+  ```
 
 - Build the assets:
 
-    ```shell
-    pnpm build
-    ```
+  ```shell
+  pnpm build
+  ```
+
+This produces the assets that the Panel loads.
 
 ## Running Formwork server
 
-Formwork includes a development server powered by the [PHP Built-in Web Server](https://www.php.net/manual/en/features.commandline.webserver.php).
-
-This allows you to test your site quickly without configuring a full server stack.
+If you have PHP installed locally, you don't need a web server to try Formwork: the `serve` command starts a development server based on the [PHP built-in web server](https://www.php.net/manual/en/features.commandline.webserver.php).
 
 > [!WARNING]
-> The Formwork server is for **development and testing only**. Do not use it in a production environment.
+> The server is meant for **development and testing only**. Don't use it in production.
 
-To start the server, you need to have PHP installed and available in your system's `PATH`. Then you can simply run:
+Make sure PHP is available in your system's `PATH`, then run from the Formwork folder:
 
 ```shell
 php bin/serve
 ```
 
-The `serve` command starts the server at `http://127.0.0.1:8080`.
+The `serve` command starts the server at `http://127.0.0.1:8000`. If the port is not available, it automatically tries the next ones.
 
 It will output something like:
 
-<pre class="language-shell"><span style="color: cyan; font-weight: bold;">Formwork 2.0.0</span> <span style="color: silver;">Server ready in 29 ms</span>
+<pre class="language-shell"><span style="color: cyan; font-weight: bold;">Formwork 2.4.0</span> <span style="color: silver;">Server ready in 29 ms</span>
 
 PHP runtime 8.3.22
 
 ➜ Listening on <span style="color: cyan;">http://127.0.0.1:<span style="font-weight: bold;">8000</span>/</span>
 
-<span style="color: silver;">Press CTRL+C to stop</span></pre>
+<span style="color: silver;">Press Ctrl+C to stop</span></pre>
 
-After navigating to `http://127.0.1:8080` in your browser, you should see the default Formwork welcome page.
+After navigating to `http://127.0.0.1:8000` in your browser, you should see the default Formwork welcome page.
 
 The terminal will show logs of requests made to the server, including the **HTTP method**, **status code**, requested **path**, and approximated **response time**.
 
@@ -124,7 +133,7 @@ For example:
 <span style="color: silver;">2025-07-06 00:37:41</span> <span style="color: deepskyblue;">200</span> <span style="font-weight: bold;">GET</span> /panel/dashboard/ <span style="color: silver;">~42 ms</span>
 </pre>
 
-To stop the server, simply press <kbd>CTRL</kbd> + <kbd>C</kbd> in the terminal where it is running.
+To stop the server, press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal where it is running.
 
 > [!TIP]
 > If you prefer you can use Composer to run the `serve` command:
@@ -133,18 +142,34 @@ To stop the server, simply press <kbd>CTRL</kbd> + <kbd>C</kbd> in the terminal 
 > composer serve
 > ```
 
+The `serve` command accepts these options:
+
+| Option          | Description                                                                         | Default     |
+| --------------- | ----------------------------------------------------------------------------------- | ----------- |
+| `--host <host>` | Host to bind the server to                                                          | `127.0.0.1` |
+| `--port <port>` | Port to bind the server to                                                          | `8000`      |
+| `--retry <n>`   | Number of attempts to bind the server to the next port if the specified one is busy | `10`        |
+
+## Command line interface
+
+Besides the development server, Formwork provides a command line interface (`bin/formwork`) to create backups, manage the cache and check for updates. See [CLI tools](../cli-tools/) for all commands and options.
+
 ## Using a web server
 
-Formwork does require a minimal web server configuration to handle requests properly.
+Formwork needs only a small web server configuration. Whatever server you use, it must:
 
-You will need to rewrite all requests to non-existing files to `index.php` and block the direct access to text files and the `📂 backup`, `📂 bin`, `📂 cache`, `📂 formwork`, `📂 panel`, `📂 site`, and `📂 vendor` folders.
+- **rewrite** all requests for non-existing files to `index.php`;
+- **block direct access** to the `📂 backup`, `📂 bin`, `📂 cache`, `📂 formwork`, `📂 logs`, `📂 panel`, `📂 site` and `📂 vendor` folders;
+- **block direct access** to files with `.md`, `.yml`, `.yaml`, `.json` and `.neon` extensions, to `LICENSE` and `composer.lock`, and to hidden files (except `.well-known`).
+
+The `📂 assets` folder, instead, is meant to be served directly by the web server.
 
 > [!NOTE]
-> If you are using [Apache](https://httpd.apache.org/) webserver, your installation is zero-config, as Formwork comes with a preconfigured `.htaccess` file. The configuration basically uses Apache's `mod_rewrite` to make all URI to be processed by the entry point `index.php`.
+> With [Apache](https://httpd.apache.org/) you don't need to do anything: Formwork ships with a preconfigured `.htaccess` file that uses `mod_rewrite` to do all of the above.
 
 ## Folder structure overview
 
-Here's a quick look at the main folders in a typical Formwork installation:
+A Formwork installation is made of a few folders. Only `📂 site` is yours: everything else belongs to Formwork itself.
 
 | Folder        | Description                                                                                                                                                                 |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,15 +179,12 @@ Here's a quick look at the main folders in a typical Formwork installation:
 | `📂 cache`    | Stores cached data (pages, config, images, etc.)                                                                                                                            |
 | `📂 formwork` | Core Formwork application files. Should not be modified directly.                                                                                                           |
 | `📂 logs`     | **Since 2.3.0**{.badge .badge-yellow} Application logs.                                                                                                                     |
-| `📂 panel`    | Administration panel resources. Should not be modified directly.                                                                                                            |
+| `📂 panel`    | Panel resources. Should not be modified directly.                                                                                                                           |
 | `📂 site`     | Main directory for all site-specific content and configuration.                                                                                                             |
 | `📂 vendor`   | Composer-managed dependencies. Do not edit manually.                                                                                                                        |
 
 > [!NOTE]
->
-> - You should not modify files in these directories directly, except for the `📂 site` folder.
-> - The `📂 formwork` and `📂 panel` directories contain the core application code and should be left intact to ensure proper functionality.
-> - Updates can overwrite changes in these directories, so it is best to keep customizations in the `📂 site` folder.
+> The `📂 formwork` and `📂 panel` folders contain the core application and are replaced when you update, so keep every customization inside `📂 site`.
 
 ### Site folder structure
 
@@ -172,6 +194,7 @@ The `site` folder is where you will spend most of your time while building your 
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `📂 site/auth`                  | **Since 2.3.0**{.badge .badge-yellow} Authentication-related logs. It must not be committed to version control for security reasons. |
 | `📂 site/config`                | System and site configuration files (`system.yaml`, `site.yaml`).                                                                    |
+| `📂 site/config/plugins`        | **Since 2.3.0**{.badge .badge-yellow} Configuration files of plugins (e.g. `hello-world.yaml`).                                      |
 | `📂 site/files`                 | Uploaded global files (e.g. media not tied to a specific page or template).                                                          |
 | `📂 site/pages`                 | Page folders with content (`.md`), metadata, and files.                                                                              |
 | `📂 site/plugins`               | **Since 2.3.0**{.badge .badge-yellow} Custom plugins to extend Formwork functionality.                                               |
@@ -195,20 +218,21 @@ The `site` folder is where you will spend most of your time while building your 
 
 ## Accessing the Panel
 
-Once Formwork is running, you can access the Administration Panel by visiting the `panel/` route.
-
-Since this is the first time you are accessing the Panel, you will be prompted to create a new user.
-
-This user will be the first administrator account, which you can use to log in and manage your site.
+Open the `panel/` route of your site (for example `http://127.0.0.1:8000/panel/`). The first time, Formwork asks you to create a user: this becomes the first administrator account.
 
 <img src="panel-registration.png" alt="Panel registration screen" class="screenshot" width="320">
 
-> [!TIP]
-> Always use a strong password for your accounts.
-
-> [!WARNING]
-> For security reasons, **Panel registration is not available outside the local environment** (i.e. `localhost` or `127.0.0.1`). If you are already running Formwork on a remote server, you can register from your local environment and then copy the `📂 site/users/accounts/` folder to the remote server.
-
-After the registration, you will be redirected to the Panel dashboard, where you can manage your site content, users, and settings:
+After the registration you are taken to the Panel dashboard, from where you can manage content, users and settings:
 
 <img src="panel-dashboard.png" alt="Panel dashboard" class="screenshot">
+
+Formwork is now installed and ready: from here you can start creating pages, uploading files and shaping your site, all from the Panel.
+
+> [!WARNING]
+> For security reasons, **registration is only available from the local environment** (`localhost` or `127.0.0.1`). If your site is on a remote server, register locally and copy the `📂 site/users/accounts/` folder to the server.
+
+## Updating Formwork
+
+New versions of Formwork are released regularly. You can update from the Panel, in **Tools** → **Updates** (see [Updates](../panel/#updates)), or from the command line with `php bin/formwork updates update` (see [CLI tools](../cli-tools/#updates)). By default a backup is created before installing.
+
+An update replaces the `📂 formwork` and `📂 panel` folders, so keep your changes in `📂 site`.

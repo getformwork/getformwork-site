@@ -1,10 +1,11 @@
 ---
 title: Markdown
+icon: markdown
 documentation:
     fields:
         markdown:
             type: markdown
-description: "Rich text with Markdown formatting."
+description: "Markdown text edited with a formatting toolbar and media dialogs, and saved as raw Markdown."
 screenshot: markdown.png
 ---
 
@@ -23,11 +24,25 @@ The value of a **markdown** field is a `string`{.type-string} containing the raw
 | `label`        | `string`{.type-string} | The label displayed above the field.                               | `''`         |
 | `description`  | `string`{.type-string} | Optional longer text displayed below the field in smaller size.    | `''`         |
 | `default`      | `string`{.type-string} | Default Markdown content for the field.                            | `''`         |
-| `placeholder`  | `string`{.type-string} | Placeholder text displayed inside the editor.                      | `''`         |
-| `minlength`    | `number`{.type-number} | Minimum number of characters allowed.                              | `null`       |
-| `maxlength`    | `number`{.type-number} | Maximum number of characters allowed.                              | `null`       |
+| `placeholder`  | `string`{.type-string} | **Since 2.2.0**{.badge .badge-yellow} Placeholder text displayed inside the editor.                      | `''`         |
+| `minLength`    | `number`{.type-number} | Minimum number of characters allowed.                              | `null`       |
+| `maxLength`    | `number`{.type-number} | Maximum number of characters allowed.                              | `null`       |
 | `autocomplete` | `bool`{.type-bool}     | If `true`, the browser will enable autocomplete for the field.     | `false`      |
-| `spellcheck`   | `bool`{.type-bool}     | If `true`, spellchecking is enabled in the editor.                 | `false`      |
-| `rows`         | `number`{.type-number} | Number of visible rows in the textarea.                            | `10`         |
+| `spellcheck`   | `bool`{.type-bool}     | If `true`, spellchecking is enabled in the editor.                 | `true`       |
+| `rows`         | `number`{.type-number} | Number of visible rows in the textarea.                            | `15`         |
+| `class`        | `string`{.type-string} | Optional CSS class added to the input element.                     | `''`         |
+| `visible`      | `bool`{.type-bool}     | If `false`, the field is not rendered in the Panel.                | `true`       |
 | `required`     | `bool`{.type-bool}     | If `true`, the field must have content before submitting the form. | `false`      |
-| `disabled`     | `bool`{.type-bool}     | If `true`, the field will be shown as disabled in the Panel.       | `false`      |
+| `disabled`     | `bool`{.type-bool}     | **Since 2.2.0**{.badge .badge-yellow} If `true`, the field will be shown as disabled in the Panel.       | `false`      |
+
+## Example
+
+```yaml
+fields:
+    summary:
+        type: markdown
+        label: Summary
+        rows: 5
+```
+
+The value is saved in the frontmatter of the page under the name of the field (`summary` in this example). Add the field to a section of the `layout` to show it in the Panel.

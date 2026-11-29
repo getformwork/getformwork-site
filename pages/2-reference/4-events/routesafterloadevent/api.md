@@ -5,6 +5,6 @@ documentation:
         routesAfterLoadEvent:
             fqcn: Formwork\Cms\Events\RoutesAfterLoadEvent
             includeInherited: true
-description: 'Event fired after CMS routes have been loaded.'
+description: 'Dispatched after the routes of the CMS have been loaded.'
 ---
 

@@ -5,5 +5,5 @@ documentation:
         translation:
             fqcn: Formwork\Translations\Translation
             includeInherited: true
-description: 'Contains the translation strings for a language.'
+description: 'Holds the translated strings of a language and returns them by key.'
 ---

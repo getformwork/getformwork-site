@@ -5,5 +5,5 @@ documentation:
         scheme:
             fqcn: Formwork\Schemes\Scheme
             includeInherited: true
-description: 'Definition for fields and layout of a content type.'
+description: 'Defines the options, layout and fields of a content type.'
 ---

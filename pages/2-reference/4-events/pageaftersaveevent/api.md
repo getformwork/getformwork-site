@@ -5,6 +5,6 @@ documentation:
         pageAfterSaveEvent:
             fqcn: Formwork\Pages\Events\PageAfterSaveEvent
             includeInherited: true
-description: 'Event fired after a page is saved.'
+description: 'Dispatched after a page has been saved.'
 ---
 

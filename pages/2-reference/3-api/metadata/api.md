@@ -5,5 +5,5 @@ documentation:
         metadata:
             fqcn: Formwork\Metadata\Metadata
             includeInherited: true
-description: 'Page and site related metadata.'
+description: 'Stores the metadata of a page or of the site, such as meta tags.'
 ---

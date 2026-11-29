@@ -5,6 +5,6 @@ documentation:
         permissions:
             fqcn: Formwork\Users\Permissions
             includeInherited: true
-description: 'User permissions abstraction used across the panel and auth.'
+description: 'Checks whether a user role grants a given permission.'
 ---
 

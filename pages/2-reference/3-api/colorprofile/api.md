@@ -5,5 +5,5 @@ documentation:
         colorProfile:
             fqcn: Formwork\Images\ColorProfile\ColorProfile
             includeInherited: true
-description: 'Color profile data used for image color management'
+description: 'Describes the ICC color profile embedded in an image file.'
 ---

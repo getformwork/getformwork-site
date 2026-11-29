@@ -1,5 +1,5 @@
 <?= $this->layout('site') ?>
-<main class="home">
+<main id="content" tabindex="-1" class="home">
     <section class="hero">
         <div class="container">
             <p class="eyebrow">A modern flat-file CMS for PHP</p>
@@ -19,73 +19,140 @@
         <section class="hero-image" aria-label="Formwork administration panel">
             <div class="container">
                 <div class="hero-image-frame">
-                    <img width="<?= $heroImage->width() ?>" height="<?= $heroImage->height() ?>" src="<?= $heroImage->toWebp()->uri() ?>" style="background-image: url(<?= $heroImage->resize(64)->blur(100)->toWebp()->uri() ?>);" alt="Formwork administration panel editing a page">
+                    <?php $heroVideo = $page->heroVideo() ? $page->files()->get($page->heroVideo()) : null ?>
+                    <?php if ($heroVideo): ?>
+                        <video width="<?= $heroImage->width() ?>" height="<?= $heroImage->height() ?>" src="<?= $heroVideo->uri() ?>" poster="<?= $heroImage->toWebp()->uri() ?>" autoplay loop muted playsinline aria-label="The page editor of the Formwork Panel: writing a paragraph of a story and choosing an image from its files"></video>
+                    <?php else: ?>
+                        <img width="<?= $heroImage->width() ?>" height="<?= $heroImage->height() ?>" src="<?= $heroImage->toWebp()->uri() ?>" style="background-image: url(<?= $heroImage->resize(64)->blur(100)->toWebp()->uri() ?>);" alt="The page editor of the Formwork Panel, editing a story of a photo journal">
+                    <?php endif ?>
                 </div>
             </div>
         </section>
     <?php endif; ?>
 
-    <section class="home-intro">
-        <div class="container">
-            <div class="intro-grid">
-                <div>
-                    <p class="section-kicker">A different kind of CMS</p>
-                    <h2>All the flexibility you need.<br><mark>None of the database overhead</mark></h2>
-                </div>
-                <div class="intro-copy">
-                    <p>Formwork combines the portability of a file-based system with the editing experience and extensibility of a full CMS.</p>
-                    <p>Your content stays in your project, your templates stay in PHP, and your site remains easy to version, move and back up.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="home-workflow">
         <div class="container">
             <div class="section-heading">
                 <p class="section-kicker">How it works</p>
-                <h2>From files to a <mark>finished website</mark></h2>
-                <p>Formwork keeps the underlying structure understandable while giving you the tools to build something much more capable than a collection of static pages.</p>
+                <h2>From files to a <mark>finished website.</mark></h2>
+                <p>One name ties it together: the content file <code>post.md</code> picks the scheme <code>post.yaml</code> and the template <code>post.php</code>. Follow a single post from the file to the page.</p>
             </div>
+            <?php
+            $postFile = <<<'MD'
+---
+title: 'A week in the Lofoten Islands'
+published: true
+summary: 'Red fishing cabins, fast weather and long light.'
+coverImage: 'reine.jpg'
+taxonomy:
+    tag:
+        - 'norway'
+        - 'lofoten'
+---
 
-            <div class="workflow">
-                <div class="workflow-step">
-                    <span class="workflow-number">01</span>
-                    <h3>Organize</h3>
-                    <p>Pages, media and configuration live in ordinary files and folders.</p>
-                    <pre><code class="language-none">📂 site
-  📂 pages
-    📂 about
-      📄 page.md
-      🖼 portrait.jpg
-    📂 index
-      📄 index.md</code></pre>
-                </div>
-                <div class="workflow-arrow" aria-hidden="true">→</div>
-                <div class="workflow-step">
-                    <span class="workflow-number">02</span>
-                    <h3>Structure</h3>
-                    <p>Define exactly what editors can enter with reusable content schemes.</p>
-                    <pre><code class="language-yaml">title: Blog Post
+We based ourselves in a *rorbu*, one of the red
+fishing cabins on stilts, a few minutes from Reine.
+
+![Reine and the surrounding peaks](reine.jpg)
+MD;
+            $postScheme = <<<'YAML'
+title: Blog Post
+
+extend: pages.page
+
+layout:
+    sections:
+        page:
+            fields: [title, coverImage, taxonomy.tag, summary, content]
 
 fields:
     summary:
         type: markdown
     coverImage:
-        type: image</code></pre>
+        type: image
+    taxonomy.tag:
+        type: tags
+YAML;
+            $postTemplate = <<<'PHP'
+<article>
+    <h1><?= $this->escape($page->title()) ?></h1>
+    <?= $page->summary() ?>
+    <?= $page->content() ?>
+</article>
+PHP;
+            $postFolder = <<<'TREE'
+📂 site
+  📂 pages
+    📂 journal
+      📂 a-week-in-the-lofoten-islands
+        📄 post.md
+        🖼 reine.jpg
+TREE;
+            $postOutput = <<<'HTML'
+<article>
+    <h1>A week in the Lofoten Islands</h1>
+    <p>Red fishing cabins, fast weather and long light.</p>
+    <p>We based ourselves in a <em>rorbu</em>, one of the red
+    fishing cabins on stilts, a few minutes from Reine.</p>
+    …
+</article>
+HTML;
+            $postFields = <<<'PHP'
+$page->title()
+$page->summary()
+$page->coverImage()
+PHP;
+            $workflowSteps = [
+                ['content', 'Store', 'Content', 'A page is a folder. Its content file, post.md, holds the metadata in YAML and the text in Markdown, and its name picks the scheme and the template.', 'post.md', 'markdown', $postFile, null, ['The folder of the page', 'none', $postFolder]],
+                ['scheme', 'Define', 'Schemes', 'Declare the fields of a type of page and their types in YAML.', 'post.yaml', 'yaml', $postScheme, null, ['Read the fields in a template', 'php', $postFields]],
+                ['template', 'Render', 'Templates', 'A plain PHP template prints the page: fields are methods of $page, with layouts and partials to share markup.', 'post.php', 'php', $postTemplate, null, ['The HTML it prints', 'markup', $postOutput]],
+                ['result', 'Serve', 'Result', 'The visitor gets plain HTML, rendered from the files. No database in between.', '/journal/a-week-in-the-lofoten-islands/', null, null, 'waymarks-post.png', null],
+            ];
+            ?>
+            <div class="panel-tabs step-tabs" data-step-tabs data-delay="12000">
+                <div class="panel-nav">
+                    <div class="panel-tablist" role="tablist" aria-label="From a file to a page" aria-orientation="vertical">
+                        <?php foreach ($workflowSteps as $n => [$id, $number, $title, $description]): ?>
+                            <button type="button" role="tab" id="step-tab-<?= $id ?>" aria-controls="step-view-<?= $id ?>" aria-selected="<?= $n === 0 ? 'true' : 'false' ?>" <?= $n === 0 ? '' : ' tabindex="-1"' ?>>
+                                <span class="panel-tab-eyebrow"><?= $number ?></span>
+                                <span class="panel-tab-title"><?= $title ?></span>
+                                <span class="panel-tab-description"><?= $description ?></span>
+                            </button>
+                        <?php endforeach ?>
+                    </div>
+                    <div class="panel-controls"></div>
                 </div>
-                <div class="workflow-arrow" aria-hidden="true">→</div>
-                <div class="workflow-step">
-                    <span class="workflow-number">03</span>
-                    <h3>Build</h3>
-                    <p>Render your content with PHP templates and a consistent, expressive API.</p>
-                    <pre><code class="language-php">$posts = $page->children()
-    ->published()
-    ->havingTaxonomy([
-        'tag' => 'news'
-    ])
-    ->reverse()
-    ->paginate(5, currentPage: 1);</code></pre>
+                <div class="step-cards">
+                    <?php foreach ($workflowSteps as [$id, $number, $title, $description, $filename, $language, $code, $image, $extra]): ?>
+                        <div role="tabpanel" id="step-view-<?= $id ?>" aria-labelledby="step-tab-<?= $id ?>">
+                            <p class="step-card-note"><strong><?= $title ?>.</strong> <?= $description ?></p>
+                            <div class="step-card">
+                                <div class="step-card-head">
+                                    <span class="step-card-icon" aria-hidden="true"><?= $icon('files') ?></span>
+                                    <span class="step-filename"><?= $this->escape($filename) ?></span>
+                                </div>
+                                <?php if ($language === 'markdown' && preg_match('/\A(---\n.*?\n---)\n\n(.*)\z/s', $code, $parts)): ?>
+                                    <pre class="is-front-matter"><code class="language-yaml"><?= $this->escape($parts[1]) ?></code></pre>
+                                    <pre><code class="language-markdown"><?= $this->escape($parts[2]) ?></code></pre>
+                                <?php elseif ($language): ?>
+                                    <pre><code class="language-<?= $language ?>"><?= $this->escape($code) ?></code></pre>
+                                <?php endif ?>
+                                <?php if ($extra): ?>
+                                    <div class="step-card-label"><?= $extra[0] ?></div>
+                                    <?php if (isset($extra[2])): ?>
+                                        <pre><code class="language-<?= $extra[1] ?>"><?= $this->escape($extra[2]) ?></code></pre>
+                                    <?php endif ?>
+                                <?php endif ?>
+                                <?php if ($image && ($shot = $page->files()->get($image))): ?>
+                                    <div class="step-card-image">
+                                        <div class="step-card-scroll" tabindex="0" role="region" aria-label="The published post: scroll to read more">
+                                            <img src="<?= $shot->resize(1600)->toWebp()->uri() ?>" width="<?= $shot->width() ?>" height="<?= $shot->height() ?>" loading="lazy" alt="The post as published on the site, with its cover photograph, title, tags and the first paragraphs">
+                                        </div>
+                                    </div>
+                                <?php endif ?>
+                            </div>
+                        </div>
+                    <?php endforeach ?>
                 </div>
             </div>
         </div>
@@ -93,9 +160,9 @@ fields:
 
     <section class="home-capabilities">
         <div class="container">
-            <div class="section-heading section-heading-center">
+            <div class="section-heading">
                 <p class="section-kicker">Built for real websites</p>
-                <h2>Simple foundations. <mark>Powerful capabilities</mark></h2>
+                <h2>Simple foundations. <mark>Powerful capabilities.</mark></h2>
                 <p>Use the pieces you need, from a small personal site to a fully structured, extensible web application.</p>
             </div>
 
@@ -136,30 +203,45 @@ fields:
 
     <section class="home-panel">
         <div class="container">
-            <div class="panel-grid">
-                <div class="panel-copy">
-                    <p class="section-kicker">For editors</p>
-                    <h2>A proper CMS experience.<br><mark>Without giving up your files</mark></h2>
-                    <p>The Panel turns your schemes into a tailored editing interface. Authors can manage pages and media visually, while developers retain a clean, file-based project underneath.</p>
-                    <a class="text-link" href="documentation/page-schemes/">Learn about page schemes <span aria-hidden="true">→</span></a>
+            <div class="panel-copy">
+                <p class="section-kicker">For editors</p>
+                <h2>A proper CMS experience.<br><mark>Without giving up your files.</mark></h2>
+                <p>The Panel turns your schemes into a tailored editing interface. Authors can manage pages and media visually, while developers retain a clean, file-based project underneath.</p>
+                <a class="text-link" href="documentation/panel/">Read the Panel guide <span aria-hidden="true">→</span></a>
+            </div>
+            <?php
+            $panelViews = [
+                ['dashboard', 'Overview', 'Dashboard', 'waymarks-dashboard.png', 'Quick actions, recent visits and the pages you edited last, right after logging in.'],
+                ['pages', 'Organize', 'Pages', 'waymarks-pages.png', 'Search the tree of pages, reorder them by drag and drop, duplicate them and see at a glance what is published.'],
+                ['editor', 'Write', 'Editor', 'waymarks-editor.png', 'A visual Markdown editor for headings, lists, links and images. Switch to the Markdown source whenever you like.'],
+                ['files', 'Media', 'Files', 'waymarks-files.png', 'Upload, rename and replace files, and browse them as a list or as thumbnails.'],
+                ['statistics', 'Insights', 'Statistics', 'waymarks-statistics.png', 'Visits, sources and devices, tracked without external services or scripts.'],
+            ];
+            ?>
+            <div class="panel-tabs" data-panel-tabs>
+                <div class="panel-nav">
+                    <div class="panel-tablist" role="tablist" aria-label="Sections of the Panel" aria-orientation="vertical">
+                        <?php foreach ($panelViews as $n => [$id, $eyebrow, $title, $image, $description]): ?>
+                            <button type="button" role="tab" id="panel-tab-<?= $id ?>" aria-controls="panel-view-<?= $id ?>" aria-selected="<?= $n === 0 ? 'true' : 'false' ?>" <?= $n === 0 ? '' : ' tabindex="-1"' ?>>
+                                <span class="panel-tab-eyebrow"><?= $eyebrow ?></span>
+                                <span class="panel-tab-title"><?= $title ?></span>
+                                <span class="panel-tab-description"><?= $description ?></span>
+                            </button>
+                        <?php endforeach ?>
+                    </div>
+                    <div class="panel-controls"></div>
                 </div>
-                <div class="panel-points">
-                    <div class="panel-point">
-                        <span>Content</span>
-                        Edit structured pages without touching Markdown or YAML.
-                    </div>
-                    <div class="panel-point">
-                        <span>Media</span>
-                        Manage images and files alongside the content that uses them.
-                    </div>
-                    <div class="panel-point">
-                        <span>Structure</span>
-                        Change a scheme once and give editors the right fields everywhere.
-                    </div>
-                    <div class="panel-point">
-                        <span>Control</span>
-                        Keep the source files portable, inspectable and under your control.
-                    </div>
+                <div class="panel-screen">
+                    <?php foreach ($panelViews as $n => [$id, $eyebrow, $title, $image, $description]): ?>
+                        <?php if ($shot = $page->files()->get($image)): ?>
+                            <figure role="tabpanel" id="panel-view-<?= $id ?>" aria-labelledby="panel-tab-<?= $id ?>">
+                                <figcaption><strong><?= $title ?>.</strong> <?= $description ?></figcaption>
+                                <div class="panel-frame">
+                                    <img src="<?= $shot->resize(2000)->toWebp()->uri() ?>" width="<?= $shot->width() ?>" height="<?= $shot->height() ?>" loading="lazy" alt="The <?= $title ?> section of the Formwork Panel">
+                                </div>
+                            </figure>
+                        <?php endif ?>
+                    <?php endforeach ?>
                 </div>
             </div>
         </div>
@@ -170,7 +252,7 @@ fields:
             <div class="developer-grid">
                 <div>
                     <p class="section-kicker">For developers</p>
-                    <h2>Use Formwork as a CMS, or make it part of your application</h2>
+                    <h2>Start with templates. <mark>Extend with plugins.</mark></h2>
                     <p>Templates can stay simple, while plugins let you introduce custom routes, services, controllers, assets, schemes and event listeners when your project needs more.</p>
                     <div class="developer-links">
                         <a class="text-link" href="documentation/plugins/">Learn more about plugins <span aria-hidden="true">→</span></a>
@@ -185,8 +267,30 @@ fields:
             $container->build(Mailer::class)
         );
     }
-}
-</code></pre>
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-doors">
+        <div class="container">
+            <div class="section-heading section-heading-center">
+                <p class="section-kicker">Where to go next</p>
+                <h2>Find your <mark>way around.</mark></h2>
+            </div>
+            <div class="doors">
+                <?php foreach ([['/documentation/getting-started/', 'sparks'], ['/documentation/panel/', 'desktop'], ['/documentation/page-schemes/', 'page-compile'], ['/reference/', 'page-listing']] as [$route, $iconName]): ?>
+                    <?php if ($door = $site->findPage($route)): ?>
+                        <a class="section-item" href="<?= $door->uri() ?>">
+                            <?php $iconPath = Formwork\Utils\FileSystem::joinPaths('panel/assets/icons/svg', $iconName . '.svg') ?>
+                            <?php if (Formwork\Utils\FileSystem::exists($iconPath)): ?>
+                                <span class="section-item-icon" aria-hidden="true"><?= Formwork\Utils\FileSystem::read($iconPath) ?></span>
+                            <?php endif ?>
+                            <h3><?= $door->title() ?></h3>
+                            <p><?= $door->description() ?></p>
+                        </a>
+                    <?php endif ?>
+                <?php endforeach ?>
             </div>
         </div>
     </section>
@@ -195,7 +299,7 @@ fields:
         <div class="container">
             <div class="cta-inner">
                 <p class="section-kicker">Ready to build?</p>
-                <h2>Start with a <mark>simpler foundation</mark></h2>
+                <h2>Start with a <mark>simpler foundation.</mark></h2>
                 <p>Download Formwork or go straight to the documentation and see how quickly a file-based CMS can take shape.</p>
                 <div class="cta-actions">
                     <a class="hero-button" href="https://github.com/getformwork/formwork/releases/download/<?= $latestRelease ?>/formwork-<?= $latestRelease ?>.zip">Download <strong>Formwork <?= $latestRelease ?></strong></a>

@@ -5,6 +5,6 @@ documentation:
         event:
             fqcn: Formwork\Events\Event
             includeInherited: true
-description: 'Base Event class — all specific events inherit from this.'
+description: 'Base class of all events: it holds the name and the data of an event.'
 ---
 

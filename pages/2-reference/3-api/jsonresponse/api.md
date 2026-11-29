@@ -5,6 +5,6 @@ documentation:
         jsonResponse:
             fqcn: Formwork\Http\JsonResponse
             includeInherited: true
-description: 'Convenience response class for JSON payloads.'
+description: 'Sends a JSON payload as the HTTP response to the client.'
 ---
 

@@ -1,4 +1,4 @@
 ---
 title: Reference
-description: "A technical deep dive into Formwork's APIs, utilities, and field types.\n"
+description: "The complete reference of Formwork: field types, template methods, classes, events, utilities and icons."
 ---

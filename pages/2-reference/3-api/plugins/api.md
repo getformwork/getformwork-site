@@ -5,6 +5,6 @@ documentation:
         plugins:
             fqcn: Formwork\Plugins\Plugins
             includeInherited: false
-description: 'Collection/registry of available plugins.'
+description: 'Keeps track of the installed plugins and initializes the enabled ones.'
 ---
 

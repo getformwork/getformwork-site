@@ -9,3 +9,5 @@
 .history
 
 !.gitkeep
+
+/node_modules

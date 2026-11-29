@@ -1,6 +1,7 @@
 ---
 title: Utilities
-description: 'Helper functions and classes that simplify common tasks in your templates and controllers.'
+description: 'Discover the utility classes that simplify common tasks such as working with arrays, strings, dates, paths and files.'
+icon: page-listing
 toc:
     levels: [1, 2]
 documentation:
@@ -40,3 +41,4 @@ documentation:
             fqcn: Formwork\Utils\Uri
             includeInherited: true
 ---
+The utilities are classes of static helpers that simplify common tasks, such as working with arrays, strings, dates, paths and files. You can use them in templates, controllers and plugins. Many of them are also available in templates as [template methods](../template-methods/).

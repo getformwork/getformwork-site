@@ -5,5 +5,5 @@ documentation:
         asset:
             fqcn: Formwork\Assets\Asset
             includeInherited: true
-description: 'Represents a single public asset file (e.g., CSS, JS).'
+description: 'Represents a single asset file, such as a stylesheet or script.'
 ---

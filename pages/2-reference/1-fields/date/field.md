@@ -1,10 +1,11 @@
 ---
 title: Date
+icon: calendar-clock
 documentation:
     fields:
         date:
             type: date
-description: "Calendar-based date selection. Stores values in `YYYY-MM-DD` format."
+description: "A date, or a date with its time, chosen from a calendar picker and stored in ISO 8601 format."
 screenshot: date.png
 ---
 
@@ -26,5 +27,20 @@ The value of a **date** field is a `string`{.type-string} representing a date or
 | `placeholder` | `string`{.type-string} | Placeholder text displayed when no date is selected.              | `''`               |
 | `icon`        | `string`{.type-string} | Name of the icon displayed inside the input.                      | `'calendar-clock'` |
 | `time`        | `bool`{.type-bool}     | If `true`, enables time selection in addition to the date.        | `true`             |
+| `class`       | `string`{.type-string} | Optional CSS class added to the input element.                    | `''`               |
+| `visible`     | `bool`{.type-bool}     | If `false`, the field is not rendered in the Panel.               | `true`             |
 | `required`    | `bool`{.type-bool}     | If `true`, the field must have a date before submitting the form. | `false`            |
 | `disabled`    | `bool`{.type-bool}     | If `true`, the field will be shown as disabled in the Panel.      | `false`            |
+
+## Example
+
+```yaml
+fields:
+    publishDate:
+        type: date
+        label: Publish date
+        placeholder: No date
+        default: null
+```
+
+The value is saved in the frontmatter of the page under the name of the field (`publishDate` in this example). Add the field to a section of the `layout` to show it in the Panel.

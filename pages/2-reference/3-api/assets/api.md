@@ -5,5 +5,5 @@ documentation:
         assets:
             fqcn: Formwork\Assets\Assets
             includeInherited: true
-description: 'Collection of asset files for output and management.'
+description: 'Resolves assets from their namespaces and collects them for output.'
 ---

@@ -5,6 +5,6 @@ documentation:
         pageLoadedEvent:
             fqcn: Formwork\Pages\Events\PageLoadedEvent
             includeInherited: true
-description: 'Event fired when a page has been loaded from storage.'
+description: 'Dispatched when a page has been loaded.'
 ---
 

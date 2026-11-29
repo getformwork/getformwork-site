@@ -5,5 +5,5 @@ documentation:
         image:
             fqcn: Formwork\Images\Image
             includeInherited: true
-description: 'Extended file class for image-specific methods and metadata.'
+description: 'Extends a file with image metadata and transform methods.'
 ---

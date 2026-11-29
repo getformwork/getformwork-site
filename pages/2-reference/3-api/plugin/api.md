@@ -5,5 +5,5 @@ documentation:
         plugin:
             fqcn: Formwork\Plugins\Plugin
             includeInherited: true
-description: 'The Plugin class provides the base functionality for all Formwork plugins.'
+description: 'Provides the base for plugins, handling listeners, views and assets.'
 ---
