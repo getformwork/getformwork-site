@@ -22,7 +22,7 @@ class TocGeneratorPlugin extends Plugin
          * @var Page $page
          */
         $page = $event->get('page');
-        if ($page->get('toc.autoGenerate', true) === false) {
+        if ($page->get('toc.autoGenerate', false) === false) {
             return;
         }
         $event->set('data.toc', (new TocGenerator())->generateToc($page->content()));

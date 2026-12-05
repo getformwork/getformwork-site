@@ -1,12 +1,13 @@
 <?= $this->layout('site') ?>
+<?php $content = (string) $page->content() ?>
 
 <?php $this->define('main') ?>
 <?php $this->insert('_page-header') ?>
 <?php if ($page->get('toc.visible', true)) : ?>
-    <?php $this->insert('_toc-inline') ?>
+    <?php $this->insert('_toc-inline', ['content' => $content]) ?>
 <?php endif ?>
 <article>
-    <?= $page->content() ?>
+    <?= $content ?>
 </article>
 <?= $this->insert('_prev-next') ?>
 <footer class="page-footer">
@@ -19,7 +20,7 @@
         <?php if ($page->get('toc.visible', true)) : ?>
             <div class="row docs-layout">
                 <div class="col-1-4 show-from-md">
-                    <?php $this->insert('_sidebar') ?>
+                    <?php $this->insert('_sidebar', ['content' => $content]) ?>
                 </div>
                 <div class="col-3-4">
                     <?= $this->block('main') ?>
