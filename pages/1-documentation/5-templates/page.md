@@ -16,9 +16,9 @@ Templates are regular PHP files and are located in `📂 site/templates/`.
 
 Each file corresponds to a template name. For example:
 
-- `default.php` is used by pages with content file `default.md`
-- `blog.php` is used by pages with `blog.md`
-- `post.php` is used by pages with `post.md`
+* `default.php` is used by pages with content file `default.md`
+* `blog.php` is used by pages with `blog.md`
+* `post.php` is used by pages with `post.md`
 
 A template usually has a [page scheme](../page-schemes/) with the same name, which defines the fields the page can have.
 
@@ -94,10 +94,10 @@ Use loops, such as `foreach`, to iterate over collections of items like a page's
 > [!TIP]
 > Some **best practices** for writing clean and maintainable templates include:
 >
-> - Use **short echo tags** `<?=` for outputting values
-> - Use the **[alternative syntax for control structures](https://www.php.net/manual/en/control-structures.alternative-syntax.php)** to avoid braces (`{` and `}`) in the template
-> - Use spacing and indentation consistently to improve readability.
-> - Keep templates **focused on presentation**, and avoid excessive data manipulation in them. For complex logic use controllers, helper methods or reusable partials when appropriate.
+> * Use **short echo tags** `<?=` for outputting values
+> * Use the **[alternative syntax for control structures](https://www.php.net/manual/en/control-structures.alternative-syntax.php)** to avoid braces (`{` and `}`) in the template
+> * Use spacing and indentation consistently to improve readability.
+> * Keep templates **focused on presentation**, and avoid excessive data manipulation in them. For complex logic use controllers, helper methods or reusable partials when appropriate.
 
 ## Default variables
 
@@ -148,15 +148,13 @@ You can also access fields defined in the page's content file, such as `summary`
 > [!NOTE]
 > In pages, and content models in general, Formwork uses this **resolution algorithm** when calling a method:
 >
-> 1. Check if there is a **method** defined in the page object or in its class ancestors.
->    For example: `$page->images()`, `$page->parent()` will call directly the corresponding methods defined in the class `Formwork\Pages\Page`.
+> 1. Check if there is a **method** defined in the page object or in its class ancestors. For example: `$page->images()`, `$page->parent()` will call directly the corresponding methods defined in the class `Formwork\Pages\Page`.
 > 2. If the method is not found, check if there is a **property** defined with the same name.
 > 3. If the property is not found, check if there is a **field** defined with the same name.
 > 4. If the field is found, check if there is a key in the page **data** with the same name (e.g. a value you defined in the page frontmatter, without a corresponding field defined in the page scheme).
 > 5. If the field is not found, a `BadMethodCallException` is thrown.
->     >
-It is worth noting that this algorithm applied to content models may have some unwanted **_shadowing_ side effects**.
-> For example, if you define a field named `media` it won't be accessible with `$page->media()`, because the `Formwork\Pages\Page` class already defines a [`media()` method](../../reference/api/page/#page-media) that _shadows_ the user-defined field.
+>
+> It is worth noting that this algorithm applied to content models may have some unwanted ***shadowing*** **side effects**. For example, if you define a field named `media` it won't be accessible with `$page->media()`, because the `Formwork\Pages\Page` class already defines a [`media()` method](../../reference/api/page/#page-media) that *shadows* the user-defined field.
 >
 > In such cases you may access the field with `$page->fields()->get('media')` but you should avoid this naming to begin with.
 
@@ -170,8 +168,7 @@ You can check if a field exists or has a value using the [`$page->has()`](../../
 <?php endif ?>
 ```
 
-There is also a [`$page->get()`](../../reference/api/page/#page-get) method that returns the value of a field, or `null` if the field does not exist.
-This is useful when you want to access a field that may not be defined, and you want to avoid errors.
+There is also a [`$page->get()`](../../reference/api/page/#page-get) method that returns the value of a field, or `null` if the field does not exist. This is useful when you want to access a field that may not be defined, and you want to avoid errors.
 
 ```php
 <p class="author">Author: <?= $this->escape($page->get('author')) ?></p>
@@ -251,8 +248,7 @@ To access the parent page or the ancestors of the current page, you can use the 
 ```
 
 > [!NOTE]
-> For top-level pages, the parent will be the `$site` object, which is an instance of [`Formwork\Cms\Site`{.type-name}](../../reference/api/site/).
-> The `$site` object is the root of the page tree, and returns `null`{.type-null} when you call `$site->parent()`.
+> For top-level pages, the parent will be the `$site` object, which is an instance of [`Formwork\Cms\Site`{.type-name}](../../reference/api/site/). The `$site` object is the root of the page tree, and returns `null`{.type-null} when you call `$site->parent()`.
 
 If you need to check whether `$parent` is a site or a page, you can use the [`$parent->isSite()`](../../reference/api/page/#page-isSite) method:
 
@@ -283,7 +279,7 @@ To access the siblings of the current page, you can use the [`$page->siblings()`
 <?php endif ?>
 ```
 
-If you need a collection with the siblings _and_ the current page, you can use the [`$page->inclusiveSiblings()`](../../reference/api/page/#page-inclusiveSiblings) method and use the [`$page->isCurrent()`](../../reference/api/page/#page-isCurrent) to check if the page is the current one:
+If you need a collection with the siblings *and* the current page, you can use the [`$page->inclusiveSiblings()`](../../reference/api/page/#page-inclusiveSiblings) method and use the [`$page->isCurrent()`](../../reference/api/page/#page-isCurrent) to check if the page is the current one:
 
 ```php
 <ol>
@@ -317,8 +313,8 @@ You can use the `filterBy()` method to filter pages based on a custom condition.
 
 This method accepts one or two arguments:
 
-- The first argument is a field that has to be present to include the page in the collection.
-- The second argument is an optional value to match against the field. If not provided it is `true`, meaning the collection will include all pages that have the field and does not return `null` or another _falsy_ value (e.g. `false`, `0`, `''`).
+* The first argument is a field that has to be present to include the page in the collection.
+* The second argument is an optional value to match against the field. If not provided it is `true`, meaning the collection will include all pages that have the field and does not return `null` or another *falsy* value (e.g. `false`, `0`, `''`).
 
 For example, to get the posts of a blog written by `Maya Rossi`:
 
@@ -351,7 +347,7 @@ It provides a set of methods and properties that help you manage the template re
 
 ### Setting the layout
 
-Your site usually has a common **layout**, which includes a **header**, **footer**, and a **content** area. Template files don't have to define the _entire_ layout but the content area _only_ and should instead specify a template layout which composes the entire page.
+Your site usually has a common **layout**, which includes a **header**, **footer**, and a **content** area. Template files don't have to define the *entire* layout but the content area *only* and should instead specify a template layout which composes the entire page.
 
 Layouts are defined in the `📂 site/templates/layouts/` folder and can be set in your template files using the [`$this->layout()`](../../reference/api/view/#view-layout) method.
 
@@ -456,9 +452,9 @@ Now we can insert these partials in the `site` layout using the `$this->insert()
 > [!NOTE]
 > `insert()` is not limited to partials, you can insert any other view inside the `📂 site/templates/` folder, even in nested directories (useful to organize them). There are some **conventions**:
 >
-> - You can use dots instead of slashes to separate directories, so `$this->insert('blog/listing')` is equivalent to `$this->insert('blog.listing')`.
-> - You can omit the `📂 partials/` directory, so `$this->insert('_menu')` is equivalent to `$this->insert('partials.menu')`.
-> - You don't need to specify the `.php` extension but if you do, it won't be added twice.
+> * You can use dots instead of slashes to separate directories, so `$this->insert('blog/listing')` is equivalent to `$this->insert('blog.listing')`.
+> * You can omit the `📂 partials/` directory, so `$this->insert('_menu')` is equivalent to `$this->insert('partials.menu')`.
+> * You don't need to specify the `.php` extension but if you do, it won't be added twice.
 
 #### Passing variables to partials
 
@@ -508,7 +504,7 @@ For example, you have a `notice` partial:
 ```
 
 > [!TIP]
-> Note that we are using the [**null coalescing operator**](https://www.php.net/manual/en/language.operators.comparison.php#language.operators.comparison.coalesce) `??` in the first line, so if you don't pass the `$type` variable, the default string `'info'` will be used.
+> Note that we are using the **[null coalescing operator](https://www.php.net/manual/en/language.operators.comparison.php#language.operators.comparison.coalesce)** `??` in the first line, so if you don't pass the `$type` variable, the default string `'info'` will be used.
 
 Then you can use it in your template like this:
 
@@ -519,9 +515,9 @@ Then you can use it in your template like this:
 > [!NOTE]
 > When passing variables to partials, keep in mind these important points:
 >
-> - Remember to omit the `$` symbol in the variables array keys. E.g., `['$page' => $post]` would be not valid.
-> - When you pass variables to a partial, they will override the existing variables in the partial's scope. This means that if you pass a variable with the same name as an existing variable in the partial, the passed value will be used instead.
-> - Variables passed to partials are not available in the parent template. If you need to access the same variable in the parent template, you must define it in the parent template's scope.
+> * Remember to omit the `$` symbol in the variables array keys. E.g., `['$page' => $post]` would be not valid.
+> * When you pass variables to a partial, they will override the existing variables in the partial's scope. This means that if you pass a variable with the same name as an existing variable in the partial, the passed value will be used instead.
+> * Variables passed to partials are not available in the parent template. If you need to access the same variable in the parent template, you must define it in the parent template's scope.
 
 **Advanced**{.badge .badge-purple}
 

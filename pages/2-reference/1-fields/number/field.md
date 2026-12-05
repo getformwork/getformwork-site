@@ -9,7 +9,7 @@ description: "An integer or decimal value, with optional minimum and maximum lim
 screenshot: number.png
 ---
 
-The **number** field allows users to enter a numeric value.  
+The **number** field allows users to enter a numeric value.\
 It supports minimum, maximum, and step constraints for precise input control.
 
 ## Field value

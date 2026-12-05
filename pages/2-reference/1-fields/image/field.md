@@ -9,7 +9,7 @@ description: "A single image chosen from the available ones, shown with a previe
 screenshot: image.png
 ---
 
-The **image** field allows users to select a single image from a predefined list of options.  
+The **image** field allows users to select a single image from a predefined list of options.\
 Each option can include an icon or a thumbnail to provide a visual preview.
 
 ## Field value

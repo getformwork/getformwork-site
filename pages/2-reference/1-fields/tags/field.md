@@ -9,7 +9,7 @@ description: "A list of short text labels that can be added and removed, useful 
 screenshot: tags.png
 ---
 
-The **tags** field allows users to enter multiple tags as a comma-separated list.  
+The **tags** field allows users to enter multiple tags as a comma-separated list.\
 Tags can be selected from predefined options, limited in number, and optionally reordered.
 
 ## Field value

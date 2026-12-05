@@ -9,7 +9,7 @@ description: "A single option chosen from a predefined list of options, each wit
 screenshot: select.png
 ---
 
-The **select** field allows users to choose a single value from a predefined list of options.  
+The **select** field allows users to choose a single value from a predefined list of options.\
 It supports optional icons and can be marked as required or disabled.
 
 ## Field value

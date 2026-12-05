@@ -18,8 +18,8 @@ The name of the folder defines the page's slug, which becomes part of the URI. Y
 
 Each page folder typically contains:
 
-- A **content file** with the `.md` extension. Its name determines which **template** is used to render the page: for example, a file named `blog.md` is rendered with the `blog.php` template from the `📂 site/templates/` directory. The file name must match an existing template, otherwise the file is ignored.
-- Optional **files** (images, documents, etc.), each with an optional `.meta.yaml` file next to it for its metadata.
+* A **content file** with the `.md` extension. Its name determines which **template** is used to render the page: for example, a file named `blog.md` is rendered with the `blog.php` template from the `📂 site/templates/` directory. The file name must match an existing template, otherwise the file is ignored.
+* Optional **files** (images, documents, etc.), each with an optional `.meta.yaml` file next to it for its metadata.
 
 This structure keeps content organized and predictable: the template, the content and the files of a page are always in the same place.
 
@@ -80,16 +80,16 @@ Example:
         🖼 waterfalls.jpg
 ```
 
-- `📂 03-blog` is a page
-- `📂 20250703-hello-world` is a child page of `📂 03-blog`
-- `📂 02-contact` and `📂 01-about` are sibling pages of `📂 03-blog`
+* `📂 03-blog` is a page
+* `📂 20250703-hello-world` is a child page of `📂 03-blog`
+* `📂 02-contact` and `📂 01-about` are sibling pages of `📂 03-blog`
 
 ### Special pages
 
 Two pages have a special role and are identified by their folder name, set by the [`pages.index`](../system-options/#pages) and [`pages.error`](../system-options/#pages) system options:
 
-- The **home page** is the folder `📂 index` (by default). It is the page shown at the root address of the site, `/`.
-- The **error page** is the folder `📂 error` (by default). It is shown when the requested page cannot be found.
+* The **home page** is the folder `📂 index` (by default). It is the page shown at the root address of the site, `/`.
+* The **error page** is the folder `📂 error` (by default). It is shown when the requested page cannot be found.
 
 Both are regular pages, with a content file that chooses the template. The error page of a new installation sets a few fields so that it behaves as an error page should:
 
@@ -110,8 +110,8 @@ Since they have no number prefix, neither page is listed in menus by default, an
 
 Each page in Formwork has a primary content file with the `.md` extension, which holds both metadata and content. The file is made of:
 
-- A **YAML frontmatter** block at the beginning
-- A **Markdown** body
+* A **YAML frontmatter** block at the beginning
+* A **Markdown** body
 
 Here's an example:
 
@@ -200,14 +200,13 @@ Most of these fields are also rendered as input controls in the Panel, so editor
 
 Pages can define their cache settings using the following fields:
 
-| Field        | Type                                                                                   | Description                                                                                                                                                                     | Default |
-| ------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Field        | Type                                                                                   | Description                                                                                                                                                                                                                | Default |
+| ------------ | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | `cache.ttl`  | <code><span class="type-number">int</span>\|<span class="type-null">null</span></code> | **Since 2.4.0**{.badge .badge-yellow} Duration (in seconds) for which the page should be cached. If not set, the global cache duration (`cache.stores.pages.ttl`) from [system options](../system-options/#cache) is used. | `null`  |
-| `cache.time` | <code><span class="type-number">int</span>\|<span class="type-null">null</span></code> | **Deprecated since 2.4.0**{.badge .badge-red} Duration (in seconds) for which the page should be cached. Use `cache.ttl` instead.                                                | `null`  |
+| `cache.time` | <code><span class="type-number">int</span>\|<span class="type-null">null</span></code> | **Deprecated since 2.4.0**{.badge .badge-red} Duration (in seconds) for which the page should be cached. Use `cache.ttl` instead.                                                                                          | `null`  |
 
 > [!TIP]
-> Defining a `cache.ttl` value allows you to fine-tune caching behavior on a per-page basis, optimizing performance for static pages while ensuring dynamic content remains fresh.
-> For example, a homepage with dynamic content fetched within a [template controller](../templates/#template-controllers) might benefit from a shorter cache duration, while a static blog post could have a longer cache time.
+> Defining a `cache.ttl` value allows you to fine-tune caching behavior on a per-page basis, optimizing performance for static pages while ensuring dynamic content remains fresh. For example, a homepage with dynamic content fetched within a [template controller](../templates/#template-controllers) might benefit from a shorter cache duration, while a static blog post could have a longer cache time.
 
 > [!NOTE]
 > **Since 2.4.0**{.badge .badge-yellow} Pages are neither served from nor saved to the cache while a user is logged in to the Panel, because the output may depend on the user (see the `$user` variable in [templates](../templates/#default-variables)). Visitors still get the cached pages.
@@ -266,19 +265,17 @@ Each file may have a metadata file next to it, named after the file with the `.m
 
 For example, an image file `team.jpg`:
 
-- Can be embedded in the content:
+* Can be embedded in the content:
 
   ```markdown
   ![Our Team](team.jpg)
   ```
-
-- Can be used in templates:
+* Can be used in templates:
 
   ```php
   <?= $page->images()->get('team.jpg')->uri() ?>
   ```
-
-- May also have a metadata file `team.jpg.meta.yaml`:
+* May also have a metadata file `team.jpg.meta.yaml`:
 
   ```yaml
   alt: People working together

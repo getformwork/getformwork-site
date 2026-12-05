@@ -9,7 +9,7 @@ description: "A reference to a single file, chosen from the files of the page or
 screenshot: file.png
 ---
 
-The **file** field allows users to select a file from a predefined list of options.  
+The **file** field allows users to select a file from a predefined list of options.\
 Each option can include an icon or thumbnail to provide a visual preview.
 
 ## Field value

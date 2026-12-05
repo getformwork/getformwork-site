@@ -91,9 +91,9 @@ php bin/formwork backup <action> [options]
 | `make` | Create a new backup. It may take a while depending on the size of the site |
 | `list` | List the available backups with their date and size                        |
 
-| Option              | Description                                                                                              | Default             |
-| ------------------- | -------------------------------------------------------------------------------------------------------- | ------------------- |
-| `--hostname <name>` | **Since 2.1.3**{.badge .badge-yellow} Hostname that starts the name of the backup file (only for `make`) | The system hostname |
+| Option              | Description                                                                                                                                                                                                                                  | Default                    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `--hostname <name>` | **Since 2.1.3**{.badge .badge-yellow} Hostname that starts the name of the backup file (only for `make`)                                                                                                                                     | The system hostname        |
 | `--name <name>`     | **Since 2.4.0**{.badge .badge-yellow} Name of the backup file, replacing [`backup.name`](../system-options/#backup). It can use the placeholders `{{hostname}}`, `{{site}}`, `{{context}}`, `{{version}}` and `{{random}}` (only for `make`) | The value of `backup.name` |
 
 For example:
@@ -130,12 +130,12 @@ php bin/formwork cache <action> <type>
 | `invalidate` | Mark the cache as outdated without deleting files (only for `pages` and `all`) |
 | `stats`      | Show statistics for the given type of cache                                    |
 
-| Type     | Description                                                                                            |
-| -------- | ------------------------------------------------------------------------------------------------------ |
-| `all`    | All the caches below. This is the default. For `invalidate` it only affects the pages cache            |
-| `config` | The compiled [system and site configuration](../system-options/#performance-and-configuration-caching) |
-| `images` | Processed images                                                                                       |
-| `pages`  | Rendered pages, when [page caching](../system-options/#cache) is enabled                               |
+| Type     | Description                                                                                                              |
+| -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `all`    | All the caches below. This is the default. For `invalidate` it only affects the pages cache                              |
+| `config` | The compiled [system and site configuration](../system-options/#performance-and-configuration-caching)                   |
+| `images` | Processed images                                                                                                         |
+| `pages`  | Rendered pages, when [page caching](../system-options/#cache) is enabled                                                 |
 | *name*   | **Since 2.4.0**{.badge .badge-yellow} Any other cache defined in [`cache.stores`](../system-options/#cache), by its name |
 
 For example, after deploying changes to your content or templates you can clear the pages cache:

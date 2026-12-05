@@ -9,7 +9,7 @@ description: "A date, or a date with its time, chosen from a calendar picker and
 screenshot: date.png
 ---
 
-The **date** field allows users to select a date or a date and time using a calendar-based picker.  
+The **date** field allows users to select a date or a date and time using a calendar-based picker.\
 It supports both date-only and date-time formats depending on the field configuration.
 
 ## Field value

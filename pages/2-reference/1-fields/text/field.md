@@ -9,7 +9,7 @@ description: "A single-line plain text input for short values such as titles, na
 screenshot: text.png
 ---
 
-The **text** field allows users to enter a single-line text input.  
+The **text** field allows users to enter a single-line text input.\
 It supports optional icons, placeholder text, minimum and maximum length, pattern validation, and autocomplete.
 
 ## Field value

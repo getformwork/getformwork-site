@@ -9,7 +9,7 @@ description: "A URL-friendly identifier, optionally generated from another field
 screenshot: slug.png
 ---
 
-The **slug** field allows users to create a URL-friendly string, often used for page or content identifiers.  
+The **slug** field allows users to create a URL-friendly string, often used for page or content identifiers.\
 It can automatically generate a slug from a source field, and supports manual editing if not readonly.
 
 ## Field value

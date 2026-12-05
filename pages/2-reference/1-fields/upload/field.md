@@ -9,7 +9,7 @@ description: "A file uploader to add new files, that can also show the files alr
 screenshot: upload.png
 ---
 
-The **upload** field allows users to upload one or multiple files directly through the Panel.  
+The **upload** field allows users to upload one or multiple files directly through the Panel.\
 It supports drag-and-drop, multiple file selection, automatic upload, and optional file type restrictions.
 
 ## Field value

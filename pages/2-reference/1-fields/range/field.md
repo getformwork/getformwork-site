@@ -9,7 +9,7 @@ description: "A slider to choose a numeric value within a defined range, with op
 screenshot: range.png
 ---
 
-The **range** field allows users to select a numeric value within a defined range using a slider.  
+The **range** field allows users to select a numeric value within a defined range using a slider.\
 It supports minimum, maximum, step values, and optional ticks for visual guidance.
 
 ## Field value

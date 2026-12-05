@@ -14,11 +14,11 @@ Each plugin can be enabled, configured, and evolved independently from the core 
 
 Common plugin use cases include:
 
-- Listening to Formwork lifecycle/page/panel events
-- Adding custom routes and controllers
-- Providing plugin settings through schemes and Panel options
-- Shipping reusable views, assets, and translations
-- Integrating external APIs or internal shared logic
+* Listening to Formwork lifecycle/page/panel events
+* Adding custom routes and controllers
+* Providing plugin settings through schemes and Panel options
+* Shipping reusable views, assets, and translations
+* Integrating external APIs or internal shared logic
 
 Throughout this page we build a small plugin called `hello-world`, adding one feature at a time.
 
@@ -39,12 +39,12 @@ During boot, Formwork processes plugins in this order:
    2. Run the plugin `autoload()` method (if provided) to register plugin classes and dependencies with a Composer autoloader
    3. Register event listeners defined by methods starting with `on...`
    4. Execute the `initialize()` method internally, which is responsible for:
-      - loading default config from `plugin.yaml`
-      - loading schemes from `📂 schemes/` (if provided)
-      - loading translations from `📂 translations/` (if provided)
-      - registering views from `📂 views/` (if provided)
-      - registering assets from `📂 assets/` (if provided)
-      - calling `loadServices()` to register plugin services in the container (if overridden)
+      * loading default config from `plugin.yaml`
+      * loading schemes from `📂 schemes/` (if provided)
+      * loading translations from `📂 translations/` (if provided)
+      * registering views from `📂 views/` (if provided)
+      * registering assets from `📂 assets/` (if provided)
+      * calling `loadServices()` to register plugin services in the container (if overridden)
 4. Dispatch the `pluginsInitialized` event, once all the enabled plugins are initialized
 5. Load Panel and system routes
 
@@ -78,8 +78,8 @@ The typical folder structure is:
 
 Plugins are enabled by setting the `enabled` flag to `true`. This can be done at two levels:
 
-- Global switch: `system.plugins.enabled`
-- Per-plugin flag: `plugins.<pluginName>.enabled`
+* Global switch: `system.plugins.enabled`
+* Per-plugin flag: `plugins.<pluginName>.enabled`
 
 The global switch is a master toggle that can disable all plugins at once. The per-plugin flag allows you to enable or disable individual plugins while keeping them installed.
 
@@ -128,9 +128,9 @@ Plugins must have a main class (or entrypoint) that extends [`Formwork\Plugins\P
 
 For a plugin with ID `hello-world`, Formwork infers the main class file and class name using a convention.
 
-- Main class file: `hello-world.php`
-- Main class name: `Formwork\Plugins\HelloWorldPlugin` (uppercase first letter of each word, no hyphens, suffixed with `Plugin`)
-- Plugin config key: `plugins.helloWorld`
+* Main class file: `hello-world.php`
+* Main class name: `Formwork\Plugins\HelloWorldPlugin` (uppercase first letter of each word, no hyphens, suffixed with `Plugin`)
+* Plugin config key: `plugins.helloWorld`
 
 > [!WARNING]
 > If the class file or class name does not match this convention, the plugin is considered invalid and is ignored during loading.
@@ -203,9 +203,9 @@ Then the `$message` variable is available in page templates:
 
 ### Listener methods rules
 
-- Method must be `public`
-- Method name must start with `on`, followed by an uppercase letter (e.g. `onPageRender`)
-- Event name is inferred from the remaining method name, converted to lower camel case
+* Method must be `public`
+* Method name must start with `on`, followed by an uppercase letter (e.g. `onPageRender`)
+* Event name is inferred from the remaining method name, converted to lower camel case
 
 > [!NOTE]
 > If a method is not public or does not start with `on`, it is not treated as an event listener.
@@ -380,16 +380,15 @@ class HelloWorldController extends AbstractController
 ```
 
 > [!TIP]
->
-> - Keep controller actions small and delegate work to services
-> - Pass `actionParameters` if your controller needs plugin context
+> * Keep controller actions small and delegate work to services
+> * Pass `actionParameters` if your controller needs plugin context
 
 ## Views and assets
 
 Views and assets of a plugin live in their own **namespace**, `@plugin:<plugin-id>`, so Formwork can tell them apart from the views and assets of the site and of other plugins, even when two files have the same name. If the folders are present, they are registered automatically when the plugin is initialized:
 
-- `📂 site/plugins/<plugin-id>/views/` as view namespace `@plugin:<plugin-id>`
-- `📂 site/plugins/<plugin-id>/assets/` as asset namespace `@plugin:<plugin-id>`
+* `📂 site/plugins/<plugin-id>/views/` as view namespace `@plugin:<plugin-id>`
+* `📂 site/plugins/<plugin-id>/assets/` as asset namespace `@plugin:<plugin-id>`
 
 Examples:
 

@@ -9,7 +9,7 @@ description: "A reference to a page of the site, chosen from the available pages
 screenshot: page.png
 ---
 
-The **page** field allows users to select a single page from the site’s page collection.  
+The **page** field allows users to select a single page from the site’s page collection.\
 It supports optional inclusion of the site root and can display page hierarchy with icons.
 
 ## Field value

@@ -9,7 +9,7 @@ description: "A reference to multiple files, chosen from the files of the page o
 screenshot: files.png
 ---
 
-The **files** field allows users to select multiple files from a predefined list of options.  
+The **files** field allows users to select multiple files from a predefined list of options.\
 Selected files are displayed as tags, and the order can be optionally rearranged.
 
 ## Field value

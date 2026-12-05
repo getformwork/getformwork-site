@@ -37,11 +37,11 @@ The sections, buttons and actions a user is not allowed to use are not shown, so
 
 The dashboard is the page you see after logging in. It contains:
 
-- **Quick actions** to create a page, clear the cache, open the backups and check for updates
-- **Statistics**, a chart with the visits and the unique visitors of the last 7 days
-- **Last edited pages**, the 5 pages modified most recently, to resume the work where you left it
+* **Quick actions** to create a page, clear the cache, open the backups and check for updates
+* **Statistics**, a chart with the visits and the unique visitors of the last 7 days
+* **Last edited pages**, the 5 pages modified most recently, to resume the work where you left it
 
-<img src="panel-dashboard.png" alt="The Formwork Panel dashboard" class="screenshot">
+![The Formwork Panel dashboard](panel-dashboard.png){.screenshot}
 
 Each quick action requires a specific permission:
 
@@ -91,7 +91,7 @@ To change the order of pages:
 3. Drop it. The new order is saved immediately.
 
 > [!NOTE]
-> The order of pages is stored in the **number prefix** of their folders (for example `📂 01-about`), which is updated for you. Only pages that are _orderable_ can be moved: pages whose scheme uses `num: date`, or whose parent sets `children.orderable: false`, are sorted automatically. See [Page schemes](../page-schemes/#page-children-options).
+> The order of pages is stored in the **number prefix** of their folders (for example `📂 01-about`), which is updated for you. Only pages that are *orderable* can be moved: pages whose scheme uses `num: date`, or whose parent sets `children.orderable: false`, are sorted automatically. See [Page schemes](../page-schemes/#page-children-options).
 
 ### Creating a page
 
@@ -120,7 +120,7 @@ The editor of the page is organized in two tabs: **Content**, with the fields of
 
 The **Text** field is a visual Markdown editor: headings, emphasis, lists, quotes, links and images are shown as they will appear on the site, while the content is always saved as Markdown.
 
-<img src="panel-page-editor.png" alt="Editing a page" class="screenshot">
+![Editing a page](panel-page-editor.png){.screenshot}
 
 The toolbar above the text has these commands:
 
@@ -159,7 +159,7 @@ To insert an image:
 2. Place the cursor where the image should appear and click the ![](icon-image.svg){.icon} **Image** button.
 3. Select the image in the dialog and click ![](icon-check-circle.svg){.icon} **Continue**.
 
-<img src="panel-image-picker.png" alt="Inserting an image with the image picker" class="screenshot">
+![Inserting an image with the image picker](panel-image-picker.png){.screenshot}
 
 The picker lists only the images of the page you are editing. If there are none, the dialog invites you to upload some.
 
@@ -185,13 +185,13 @@ Save the page with the button or with <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>S<
 > [!TIP]
 > **Save and create new** is useful when writing several pages in a row: after saving, the **New page** dialog opens again.
 
-At the bottom of the editor a line shows who created or last edited the page and when, for example _Page edited by maya 2 weeks ago_. The user name links to the profile.
+At the bottom of the editor a line shows who created or last edited the page and when, for example *Page edited by maya 2 weeks ago*. The user name links to the profile.
 
 ### Status and attributes
 
 The **Options** tab of the editor contains the settings of the page, which correspond to the [default fields](../pages-and-content/#default-fields) of every page.
 
-<img src="panel-page-options.png" alt="Page status and attributes" class="screenshot">
+![Page status and attributes](panel-page-options.png){.screenshot}
 
 | Option             | Description                                                                                             |
 | ------------------ | ------------------------------------------------------------------------------------------------------- |
@@ -220,7 +220,7 @@ The **Attributes** section contains:
 
 ### Duplicating pages {.is-new}
 
-Pages without children can be duplicated directly. Open the actions menu in the pages tree or in the editor and choose ![](icon-duplicate.svg){.icon} **Duplicate page**. The dialog proposes the title of the page followed by _copy_ and the matching slug. The copy is created **unpublished**, with the content of the original. Files attached to the page are not copied.
+Pages without children can be duplicated directly. Open the actions menu in the pages tree or in the editor and choose ![](icon-duplicate.svg){.icon} **Duplicate page**. The dialog proposes the title of the page followed by *copy* and the matching slug. The copy is created **unpublished**, with the content of the original. Files attached to the page are not copied.
 
 ### Deleting pages
 
@@ -259,21 +259,21 @@ In the pages tree each page shows a badge for every language it is available in.
 
 The ![](icon-files.svg){.icon} **Files** section lists all the files of the site and of its pages, sorted by name. Each file shows the page it belongs to, or the site if it is a global file.
 
-<img src="panel-files.png" alt="Files in thumbnail view" class="screenshot">
+![Files in thumbnail view](panel-files.png){.screenshot}
 
 You can:
 
-- switch between ![](icon-file-list.svg){.icon} **View as list**, with size and modification date, and ![](icon-file-icons.svg){.icon} **View as thumbnails**, which is more convenient to find an image
-- search files by name with the ![](icon-search.svg){.icon} **Search files…** field (<kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>F</kbd> focuses it)
-- open a file by clicking its name, or use its actions menu to ![](icon-input-text.svg){.icon} **Rename**, ![](icon-cloud-upload.svg){.icon} **Replace** or ![](icon-trash.svg){.icon} **Delete** it
-- **Since 2.4.0**{.badge .badge-yellow} select several files in the list view and delete them together: click a file to select it, <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + click to add or remove files from the selection and <kbd>Shift</kbd> + click to select a range, then click ![](icon-trash.svg){.icon} **Delete** and confirm
+* switch between ![](icon-file-list.svg){.icon} **View as list**, with size and modification date, and ![](icon-file-icons.svg){.icon} **View as thumbnails**, which is more convenient to find an image
+* search files by name with the ![](icon-search.svg){.icon} **Search files…** field (<kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>F</kbd> focuses it)
+* open a file by clicking its name, or use its actions menu to ![](icon-input-text.svg){.icon} **Rename**, ![](icon-cloud-upload.svg){.icon} **Replace** or ![](icon-trash.svg){.icon} **Delete** it
+* **Since 2.4.0**{.badge .badge-yellow} select several files in the list view and delete them together: click a file to select it, <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + click to add or remove files from the selection and <kbd>Shift</kbd> + click to select a range, then click ![](icon-trash.svg){.icon} **Delete** and confirm
 
 ### Uploading files
 
 There are two ways to upload files:
 
-- **From the Files section**: click ![](icon-cloud-upload.svg){.icon} **Upload files**, select one or more files, choose the page (or **Site** for global files) where they have to be saved and click **Upload**.
-- **From the editor of a page**: use the **Files** section at the bottom of the editor. Click the upload area or drop files onto it: they are uploaded **immediately**, without saving the page.
+* **From the Files section**: click ![](icon-cloud-upload.svg){.icon} **Upload files**, select one or more files, choose the page (or **Site** for global files) where they have to be saved and click **Upload**.
+* **From the editor of a page**: use the **Files** section at the bottom of the editor. Click the upload area or drop files onto it: they are uploaded **immediately**, without saving the page.
 
 <video src="panel-upload.mp4" class="screenshot" width="1592" height="1024" autoplay loop muted playsinline aria-label="Uploading a file from the Files section of the page editor"></video>
 
@@ -289,7 +289,7 @@ Rename, replace and delete are available with the permissions `panel.files.renam
 
 Each file has its own page, with arrows to move to the previous and next file. The **Preview** section shows images, plays videos and audio files and displays PDF documents without downloading them.
 
-<img src="panel-file-details.png" alt="Image details with EXIF data and location" class="screenshot">
+![Image details with EXIF data and location](panel-file-details.png){.screenshot}
 
 The **Info** section lists the name, MIME type, size, last modified time and public URI of the file. For images it also shows dimensions, resolution, color space and profile, and the EXIF data when available: camera, lens, exposure time, aperture, sensitivity, focal length and more. If the photo contains the **GPS position**, the **Position** section shows where it was taken on a map.
 
@@ -307,7 +307,7 @@ Files can have metadata, saved next to them in a `.meta.yaml` file. The fields o
 
 The editor of a page is built from its [page scheme](../page-schemes/): each template has exactly the fields it defines, organized in tabs and sections. The Panel provides an input for each [field type](../../reference/fields/), with validation: required fields and values that do not respect limits are checked before saving.
 
-<img src="panel-fields.png" alt="A page form with different field types" class="screenshot">
+![A page form with different field types](panel-fields.png){.screenshot}
 
 Each [field type](../../reference/fields/) has its own input: text inputs for `text`, `textarea`, `email` and `password`, the visual editor for `markdown`, numeric inputs and sliders, a date picker, dropdowns, toggle groups and checkboxes, tag and list inputs, selectors for the files and the pages of the site, and an upload area. See the [fields reference](../../reference/fields/) for the complete list, with the options of each one.
 
@@ -320,13 +320,13 @@ Formwork records the visits to your site on its own: no external service and no 
 
 The ![](icon-chart-line.svg){.icon} **Statistics** section shows:
 
-- a chart with the visits and the unique visitors of the last 31 days.
-- the totals of the last 31 days (**Monthly**) and of the last 7 days (**Weekly**)
-- **Total visits**, the most visited pages
-- the **Sources** of the visits, where _Direct_ means that the visitor arrived without a referrer
-- the **Devices** (desktop, mobile and tablet)
+* a chart with the visits and the unique visitors of the last 31 days.
+* the totals of the last 31 days (**Monthly**) and of the last 7 days (**Weekly**)
+* **Total visits**, the most visited pages
+* the **Sources** of the visits, where *Direct* means that the visitor arrived without a referrer
+* the **Devices** (desktop, mobile and tablet)
 
-<img src="panel-statistics.png" alt="Site statistics" class="screenshot">
+![Site statistics](panel-statistics.png){.screenshot}
 
 Tracking is controlled by the `statistics.*` [site options](../site-options/#statistics-tracking), also available in the **Statistics** section of **Options** → **Site**. You can turn tracking off, choose whether to record the visits from `localhost` (useful while testing) and set how many seconds must pass before a repeated request from the same visitor counts as a new visit.
 
@@ -337,7 +337,7 @@ Tracking is controlled by the `statistics.*` [site options](../site-options/#sta
 
 The ![](icon-users.svg){.icon} **Users** section lists the people who can access the Panel, with their name, username, email and last access.
 
-<img src="panel-users.png" alt="Users list" class="screenshot">
+![Users list](panel-users.png){.screenshot}
 
 ### Creating a user
 
@@ -351,7 +351,7 @@ The ![](icon-users.svg){.icon} **Users** section lists the people who can access
    | **Password**  | At least 8 characters                                                                                      |
    | **Email**     | The email address, unique among users                                                                      |
    | **Language**  | The language of the Panel for this user                                                                    |
-   | **Role**      | The [role](#roles-and-permissions) of the user. Only administrators can choose it, the default is _editor_ |
+   | **Role**      | The [role](#roles-and-permissions) of the user. Only administrators can choose it, the default is *editor* |
 3. Click ![](icon-check-circle.svg){.icon} **Continue**.
 
 > [!NOTE]
@@ -361,7 +361,7 @@ The ![](icon-users.svg){.icon} **Users** section lists the people who can access
 
 Click a user to open the profile. The profile page shows the picture, the username, the email, the role and the last access, and a form to change them.
 
-<img src="panel-user-profile.png" alt="User profile" class="screenshot">
+![User profile](panel-user-profile.png){.screenshot}
 
 You can change the full name, email, language and **color scheme**, and upload or delete the profile picture from the menu next to it. Without a picture, the Panel shows the initials of the user.
 
@@ -463,7 +463,7 @@ The **Site** tab collects the settings that describe your website, grouped in co
 
 Every option is described in the [Site options](../site-options/) documentation.
 
-<img src="panel-options-site.png" alt="The site options" class="screenshot">
+![The site options](panel-options-site.png){.screenshot}
 
 **Advanced**{.badge .badge-purple}
 
@@ -485,7 +485,7 @@ The **System** tab controls how Formwork itself behaves.
 
 Each option is described in the [System options](../system-options/) documentation.
 
-<img src="panel-options-system.png" alt="The system options" class="screenshot">
+![The system options](panel-options-system.png){.screenshot}
 
 > [!CAUTION]
 > Do not leave **Debug mode** enabled on a production site: error pages expose paths and other sensitive details. The [Info](#system-info) page reminds you if it is on.
@@ -514,7 +514,7 @@ To make a backup:
 2. Click ![](icon-clock-rotate-left.svg){.icon} **Backup**. It may take a while depending on the size of the site.
 3. When the archive is ready, the download starts automatically.
 
-<img src="panel-backups.png" alt="Backups" class="screenshot">
+![Backups](panel-backups.png){.screenshot}
 
 The page shows the time of the latest backup and the list of the backups kept on the server, with file name, date and size. Click a name to download it again. Users with the `panel.backup.delete` permission can also delete backups.
 
@@ -535,9 +535,9 @@ To install an update:
 
 1. Open **Tools** → **Updates** and wait for the check to complete.
 2. If a new version is available, click ![](icon-cloud-download.svg){.icon} **Install**.
-3. Wait for the installation to finish: the page confirms it with _Update installed!_.
+3. Wait for the installation to finish: the page confirms it with *Update installed!*.
 
-<img src="panel-updates.png" alt="Updates" class="screenshot">
+![Updates](panel-updates.png){.screenshot}
 
 The behavior of the updater is controlled by the [`updates.*` options](../system-options/#updates). By default a backup is created before installing, so you can restore it if something goes wrong.
 
@@ -550,22 +550,22 @@ The behavior of the updater is controlled by the [`updates.*` options](../system
 
 The **Logs** page shows the latest entries of the application logs, the most recent first, so you can see what happened without opening the files on the server. It reads the files written by the handlers configured in [`logs.handlers`](../system-options/#logs).
 
-<img src="panel-logs.png" alt="The Logs page with the latest log entries" class="screenshot">
+![The Logs page with the latest log entries](panel-logs.png){.screenshot}
 
-Each entry has a date, a **level** (from _debug_ to _emergency_) and a message. Above the table you can:
+Each entry has a date, a **level** (from *debug* to *emergency*) and a message. Above the table you can:
 
-- search the messages as you type
-- choose the **channel** to read, when the handlers write more than one
-- show only the entries of a **level**
-- choose how many entries to load (25, 50, 100 or 200)
-- click ![](icon-arrows-rotate-clockwise.svg){.icon} **Refresh** to load the newest entries
-- click ![](icon-trash.svg){.icon} **Clear log** and confirm to remove the entries of the selected channel, if you have the `panel.tools.logs.clear` permission
+* search the messages as you type
+* choose the **channel** to read, when the handlers write more than one
+* show only the entries of a **level**
+* choose how many entries to load (25, 50, 100 or 200)
+* click ![](icon-arrows-rotate-clockwise.svg){.icon} **Refresh** to load the newest entries
+* click ![](icon-trash.svg){.icon} **Clear log** and confirm to remove the entries of the selected channel, if you have the `panel.tools.logs.clear` permission
 
 ### System info
 
 The **Info** page contains the information you need when something does not work as expected or when you ask for help: the Formwork and PHP versions, loaded dependencies, paths, PHP and server configuration, session, uploads, OPcache and GD details.
 
-<img src="panel-info.png" alt="System info" class="screenshot">
+![System info](panel-info.png){.screenshot}
 
 **Since 2.3.0**{.badge .badge-yellow}
 
@@ -573,7 +573,7 @@ The **Info** page contains the information you need when something does not work
 
 The ![](icon-puzzle-piece.svg){.icon} **Plugins** section lists the plugins found in `📂 site/plugins/`, with their title, version and description.
 
-<img src="panel-plugins.png" alt="The list of installed plugins" class="screenshot">
+![The list of installed plugins](panel-plugins.png){.screenshot}
 
 Each plugin has a toggle with **Enabled** and **Disabled**: the change is saved in `📄 site/config/plugins/<plugin-id>.yaml` and takes effect on the next request.
 

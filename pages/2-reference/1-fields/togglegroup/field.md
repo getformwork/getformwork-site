@@ -9,7 +9,7 @@ description: "A group of toggle buttons to select a single option, shown side by
 screenshot: togglegroup.png
 ---
 
-The **togglegroup** field allows users to select a single option from a group of radio buttons displayed as toggle buttons.  
+The **togglegroup** field allows users to select a single option from a group of radio buttons displayed as toggle buttons.\
 It supports optional disabling of the entire group.
 
 ## Field value

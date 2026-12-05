@@ -9,13 +9,11 @@ description: "A list of values or key–value pairs, like links or metadata, tha
 screenshot: array.png
 ---
 
-The **array** field allows users to define a list (indexed or associative) of key–value pairs.
-Each entry can be reordered, added, or removed in the Panel.
+The **array** field allows users to define a list (indexed or associative) of key–value pairs. Each entry can be reordered, added, or removed in the Panel.
 
 ## Field value
 
-The value of an **array** field is an `array`{.type-keyword}. If the `associative` option is set to `true`, the array will be associative (key–value pairs).
-If `associative` is set to `false`, the array will be indexed (a simple list of values).
+The value of an **array** field is an `array`{.type-keyword}. If the `associative` option is set to `true`, the array will be associative (key–value pairs). If `associative` is set to `false`, the array will be indexed (a simple list of values).
 
 ## Field options
 

@@ -9,7 +9,7 @@ description: "A masked text input for passwords and other sensitive values, hidd
 screenshot: password.png
 ---
 
-The **password** field allows users to enter a secure password.  
+The **password** field allows users to enter a secure password.\
 It supports optional minimum and maximum length, pattern validation, and autocomplete control.
 
 ## Field value

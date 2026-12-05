@@ -9,7 +9,7 @@ description: "Multiple images chosen from the available ones, shown with preview
 screenshot: images.png
 ---
 
-The **images** field allows users to select multiple images from a predefined list of options.  
+The **images** field allows users to select multiple images from a predefined list of options.\
 Selected images are displayed as tags, and their order can be optionally rearranged.
 
 ## Field value

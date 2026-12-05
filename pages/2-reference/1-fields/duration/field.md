@@ -9,7 +9,7 @@ description: "A duration entered as days, hours, minutes and seconds, and stored
 screenshot: duration.png
 ---
 
-The **duration** field allows users to enter a numeric duration, optionally constrained by minimum, maximum, and step values.  
+The **duration** field allows users to enter a numeric duration, optionally constrained by minimum, maximum, and step values.\
 It can display the duration in different units such as seconds, minutes, or hours.
 
 ## Field value

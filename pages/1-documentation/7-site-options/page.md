@@ -127,8 +127,7 @@ return ['posts' => $posts];
 This controller retrieves the published child pages of the `blog` page, filters them based on the taxonomy term provided in the route parameters, and passes the filtered collection to the template as the `$posts` variable.
 
 > [!NOTE]
-> Use the `slug: true` argument in `havingTaxonomy()` to match terms by their slugs and not the term itself. This takes into account that taxonomy terms can have spaces or special characters.
-> It is recommended to always use slugs for matching terms from route parameters like in the example above.
+> Use the `slug: true` argument in `havingTaxonomy()` to match terms by their slugs and not the term itself. This takes into account that taxonomy terms can have spaces or special characters. It is recommended to always use slugs for matching terms from route parameters like in the example above.
 
 In the template, you can then loop through the filtered `$posts` collection. For example:
 

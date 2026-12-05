@@ -24,8 +24,8 @@ It should take only a few minutes. When you are done, the [Panel guide](../panel
 
 Formwork runs on any server with PHP and no database. Your environment must provide:
 
-- PHP **8.3** or higher
-- the PHP extensions `dom`, `exif`, `fileinfo`, `filter`, `gd`, `libxml`, `mbstring`, `openssl`, `session`, `tokenizer`, `zip` and `zlib`
+* PHP **8.3** or higher
+* the PHP extensions `dom`, `exif`, `fileinfo`, `filter`, `gd`, `libxml`, `mbstring`, `openssl`, `session`, `tokenizer`, `zip` and `zlib`
 
 Most hosting providers and PHP distributions enable these by default.
 
@@ -69,20 +69,18 @@ Then [build the Panel assets](#building-panel-assets), since they are not includ
 > [!NOTE]
 > This step is only necessary if you installed Formwork via Composer. If you downloaded the prebuilt release, the assets are already built.
 
-- Install [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/)
-- Navigate to the `📂 panel` directory:
+* Install [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/)
+* Navigate to the `📂 panel` directory:
 
   ```shell
   cd panel
   ```
-
-- Install dependencies:
+* Install dependencies:
 
   ```shell
   pnpm install
   ```
-
-- Build the assets:
+* Build the assets:
 
   ```shell
   pnpm build
@@ -158,9 +156,9 @@ Besides the development server, Formwork provides a command line interface (`bin
 
 Formwork needs only a small web server configuration. Whatever server you use, it must:
 
-- **rewrite** all requests for non-existing files to `index.php`;
-- **block direct access** to the `📂 backup`, `📂 bin`, `📂 cache`, `📂 formwork`, `📂 logs`, `📂 panel`, `📂 site` and `📂 vendor` folders;
-- **block direct access** to files with `.md`, `.yml`, `.yaml`, `.json` and `.neon` extensions, to `LICENSE` and `composer.lock`, and to hidden files (except `.well-known`).
+* **rewrite** all requests for non-existing files to `index.php`;
+* **block direct access** to the `📂 backup`, `📂 bin`, `📂 cache`, `📂 formwork`, `📂 logs`, `📂 panel`, `📂 site` and `📂 vendor` folders;
+* **block direct access** to files with `.md`, `.yml`, `.yaml`, `.json` and `.neon` extensions, to `LICENSE` and `composer.lock`, and to hidden files (except `.well-known`).
 
 The `📂 assets` folder, instead, is meant to be served directly by the web server.
 
@@ -220,11 +218,11 @@ The `site` folder is where you will spend most of your time while building your 
 
 Open the `panel/` route of your site (for example `http://127.0.0.1:8000/panel/`). The first time, Formwork asks you to create a user: this becomes the first administrator account.
 
-<img src="panel-registration.png" alt="Panel registration screen" class="screenshot" width="320">
+![Panel registration screen](panel-registration.png){.screenshot width="320"}
 
 After the registration you are taken to the Panel dashboard, from where you can manage content, users and settings:
 
-<img src="panel-dashboard.png" alt="Panel dashboard" class="screenshot">
+![Panel dashboard](panel-dashboard.png){.screenshot}
 
 Formwork is now installed and ready: from here you can start creating pages, uploading files and shaping your site, all from the Panel.
 

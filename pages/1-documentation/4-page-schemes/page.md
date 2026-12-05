@@ -10,10 +10,10 @@ A **page scheme** describes what a page of a given type contains: which fields i
 
 With a scheme you can:
 
-- define the **fields** of a page template (title, text, images, and so on);
-- group them in **sections** and **tabs**;
-- set options such as the **icon**, **pagination**, **numbering** and the templates allowed for child pages;
-- **extend** another scheme to avoid repetition.
+* define the **fields** of a page template (title, text, images, and so on);
+* group them in **sections** and **tabs**;
+* set options such as the **icon**, **pagination**, **numbering** and the templates allowed for child pages;
+* **extend** another scheme to avoid repetition.
 
 Schemes are stored in `📂 site/schemes/pages/`. Each scheme corresponds to a page template: the scheme `pages.blog` (the file `blog.yaml`) is used for pages whose content file is `blog.md`. See [Page forms](../panel/#page-forms) for how the Panel renders them.
 
@@ -45,17 +45,15 @@ The sections below describe each key in detail.
 
 A typical page scheme is composed of the following top-level keys:
 
-- `title`
-- `extend` (optional, see [Extending schemes](#extending-schemes))
-- `options`
-- `layout` (optional: if omitted, all the fields are shown in a single section)
-- `fields`
+* `title`
+* `extend` (optional, see [Extending schemes](#extending-schemes))
+* `options`
+* `layout` (optional: if omitted, all the fields are shown in a single section)
+* `fields`
 
 ## Title property
 
-The `title` property defines the scheme title, which should be based on the scheme name, corresponding to the file name.
-It is also the label displayed in the Panel.
-It can be a static string like this:
+The `title` property defines the scheme title, which should be based on the scheme name, corresponding to the file name. It is also the label displayed in the Panel. It can be a static string like this:
 
 ```yaml
 title: Page
@@ -166,8 +164,7 @@ layout:
 
 ### Tabs {.is-new}
 
-You can organize sections into **tabs** by adding the `tab` property to the `layout` section.
-Let's say you want to create two tabs: one for content-related sections and another for options-related sections.
+You can organize sections into **tabs** by adding the `tab` property to the `layout` section. Let's say you want to create two tabs: one for content-related sections and another for options-related sections.
 
 ```yaml
 layout:
@@ -322,8 +319,7 @@ layout:
 
 ### Overriding and adding properties to existing fields
 
-You want your `product` pages to be not text-heavy, so you want to change the `content` field label to a more specific one, like `Description`.
-You can override the existing field by defining it again in your scheme:
+You want your `product` pages to be not text-heavy, so you want to change the `content` field label to a more specific one, like `Description`. You can override the existing field by defining it again in your scheme:
 
 ```yaml
 fields:

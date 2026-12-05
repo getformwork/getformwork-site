@@ -9,7 +9,7 @@ description: "A color picker that uses the native color input of the browser, sa
 screenshot: color.png
 ---
 
-The **color** field allows users to select a color value using the native browser color picker.  
+The **color** field allows users to select a color value using the native browser color picker.\
 A preview of the selected color and its hexadecimal value is displayed next to the input.
 
 ## Field value

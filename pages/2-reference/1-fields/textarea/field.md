@@ -9,7 +9,7 @@ description: "A multi-line plain text input for longer, unformatted text such as
 screenshot: textarea.png
 ---
 
-The **textarea** field allows users to enter multi-line text input.  
+The **textarea** field allows users to enter multi-line text input.\
 It supports placeholder text, minimum and maximum length, autocomplete, spellcheck, and adjustable row count.
 
 ## Field value

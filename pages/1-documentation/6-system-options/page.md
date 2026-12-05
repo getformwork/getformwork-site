@@ -14,8 +14,8 @@ Most sites need to change only a few options. The [Configuration options](#confi
 
 Formwork reads two files and merges them:
 
-- `formwork/config/system.yaml`: the default configuration. Don't edit it, because updates replace it.
-- `site/config/system.yaml`: your configuration. Add here only the options you want to change: they override the defaults.
+* `formwork/config/system.yaml`: the default configuration. Don't edit it, because updates replace it.
+* `site/config/system.yaml`: your configuration. Add here only the options you want to change: they override the defaults.
 
 > [!NOTE]
 > When you save the options from the Panel, only those that differ from the defaults are written to `site/config/system.yaml`.
@@ -98,7 +98,7 @@ Controls how site backups are made: where they are stored, how they are named, h
 
 ### Cache
 
-Manages the caches of the site, each one defined as a _store_ under `cache.stores`. Formwork comes with the `pages` store, which controls whether page caching is enabled and for how long pages are kept. Enabling the page cache is recommended on a production site, because pages are served from the cache instead of being rendered on every request.
+Manages the caches of the site, each one defined as a *store* under `cache.stores`. Formwork comes with the `pages` store, which controls whether page caching is enabled and for how long pages are kept. Enabling the page cache is recommended on a production site, because pages are served from the cache instead of being rendered on every request.
 
 | Option                        | Type                   | Description                                                                                                                      | Default                       |
 | ----------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
