@@ -260,8 +260,7 @@ addEventListener("load", () => {
     }
 
     /** Silent demo videos: play only while visible, and never autoplay for visitors who prefer reduced motion **/
-    // `.autoplay` videos also have `preload="none"`, so they are downloaded only when they start playing
-    const videos = document.querySelectorAll("video[autoplay], video.autoplay");
+    const videos = document.querySelectorAll("video[autoplay]");
     if (reducedMotion.matches) {
         for (const video of videos) {
             video.removeAttribute("autoplay");
