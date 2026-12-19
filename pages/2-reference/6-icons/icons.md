@@ -12,4 +12,4 @@ The Panel uses icons for pages, fields and actions. You can choose the icon of:
 Use the name shown under each icon. Type in the box to filter the list.
 
 > [!TIP]
-> Click on an icon to copy its name to the clipboard.
+> Click on an icon to open the details.

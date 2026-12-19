@@ -150,8 +150,9 @@ addEventListener("load", () => {
         });
     }
 
-    /** Copies the name of an icon to the clipboard when it is activated **/
+    /** Shows the details of an icon when it is activated: a large preview on the pixel grid and at actual sizes, its name and buttons to copy its name or its SVG **/
     const icons = document.querySelectorAll(".icon-item");
+    let closeIconDetails = () => {};
     if (icons.length) {
         const status = document.createElement("div");
         status.className = "visually-hidden";
@@ -160,7 +161,11 @@ addEventListener("load", () => {
 
         const copyText = async (text) => {
             if (navigator.clipboard?.writeText) {
-                return navigator.clipboard.writeText(text);
+                try {
+                    return await navigator.clipboard.writeText(text);
+                } catch {
+                    // The permission may be denied: try the fallback below
+                }
             }
             // Fallback for browsers or contexts without the Clipboard API (e.g. plain HTTP)
             const field = document.createElement("textarea");
@@ -176,43 +181,201 @@ addEventListener("load", () => {
             }
         };
 
-        const busy = new WeakSet();
+        const details = document.createElement("section");
+        details.className = "icon-details";
+        details.id = "icon-details";
+        details.setAttribute("aria-labelledby", "icon-details-title");
+        details.innerHTML = `
+            <div class="icon-details-preview" aria-hidden="true"></div>
+            <div class="icon-details-info">
+                <h3 class="icon-details-title" id="icon-details-title" tabindex="-1"></h3>
+                <div class="icon-details-sizes" aria-hidden="true">
+                    <figure class="icon-details-size" style="--size: 16px"><div></div><figcaption>16 px</figcaption></figure>
+                    <figure class="icon-details-size" style="--size: 24px"><div></div><figcaption>24 px</figcaption></figure>
+                    <figure class="icon-details-size" style="--size: 32px"><div></div><figcaption>32 px</figcaption></figure>
+                </div>
+                <div class="icon-details-actions">
+                    <button type="button" class="button icon-details-copy" data-copy="name" data-label="Copy name">Copy name</button>
+                    <button type="button" class="button icon-details-copy" data-copy="svg" data-label="Copy SVG">Copy SVG</button>
+                </div>
+            </div>
+            <button type="button" class="icon-details-close" aria-label="Close"></button>`;
+        const preview = details.querySelector(".icon-details-preview");
+        const sizes = details.querySelectorAll(".icon-details-size > div");
+        const title = details.querySelector(".icon-details-title");
+        const copyNameButton = details.querySelector('[data-copy="name"]');
+        const copySvgButton = details.querySelector('[data-copy="svg"]');
+        const closeButton = details.querySelector(".icon-details-close");
 
-        const showFeedback = (icon, message) => {
-            const tooltip = document.createElement("span");
-            tooltip.className = "tooltip";
-            tooltip.setAttribute("aria-hidden", "true");
-            tooltip.textContent = message;
-            icon.append(tooltip);
-            status.textContent = message;
-            setTimeout(() => {
-                tooltip.remove();
-                status.textContent = "";
-                busy.delete(icon);
-            }, 1200);
+        let current = null;
+        let feedbackTimer = null;
+
+        const resetCopyButtons = () => {
+            clearTimeout(feedbackTimer);
+            for (const button of [copyNameButton, copySvgButton]) {
+                button.textContent = button.dataset.label;
+            }
         };
 
+        // Put the details right after the last visible icon in the row of the current one
+        const placeDetails = () => {
+            if (!current) {
+                return;
+            }
+            let last = current;
+            for (
+                let next = current.nextElementSibling;
+                next;
+                next = next.nextElementSibling
+            ) {
+                if (next === details || next.style.display === "none") {
+                    continue;
+                }
+                if (next.offsetTop !== current.offsetTop) {
+                    break;
+                }
+                last = next;
+            }
+            if (last.nextElementSibling !== details) {
+                last.after(details);
+            }
+        };
+
+        const open = (icon) => {
+            current?.classList.remove("is-selected");
+            current?.setAttribute("aria-expanded", "false");
+            current = icon;
+            icon.classList.add("is-selected");
+            icon.setAttribute("aria-expanded", "true");
+
+            const iconName = icon.querySelector(".icon-name").textContent;
+            const svg = icon.querySelector("svg");
+            for (const target of [preview, ...sizes]) {
+                target.replaceChildren(svg.cloneNode(true));
+            }
+            title.textContent = iconName;
+            copyNameButton.setAttribute("aria-label", `Copy “${iconName}”`);
+            copySvgButton.setAttribute(
+                "aria-label",
+                `Copy the SVG of “${iconName}”`,
+            );
+            resetCopyButtons();
+
+            // Detach first, so that the row is measured without the details in it
+            details.remove();
+            placeDetails();
+            details.classList.remove("is-entering");
+            void details.offsetWidth;
+            details.classList.add("is-entering");
+
+            const { top, bottom } = details.getBoundingClientRect();
+            if (top < 0 || bottom > window.innerHeight) {
+                details.scrollIntoView({
+                    behavior: reducedMotion.matches ? "auto" : "smooth",
+                    block: "nearest",
+                });
+            }
+        };
+
+        const close = ({ restoreFocus = false } = {}) => {
+            if (!current) {
+                return;
+            }
+            const icon = current;
+            icon.classList.remove("is-selected");
+            icon.setAttribute("aria-expanded", "false");
+            current = null;
+            resetCopyButtons();
+            details.remove();
+            if (restoreFocus) {
+                icon.focus();
+            }
+        };
+        closeIconDetails = close;
+
         for (const icon of icons) {
+            icon.setAttribute("aria-expanded", "false");
+            icon.setAttribute("aria-controls", details.id);
             icon.addEventListener("keydown", (event) => {
                 if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
                     if (!event.repeat) {
                         icon.click();
                     }
+                } else if (event.key === "Escape" && current === icon) {
+                    close();
                 }
             });
             icon.addEventListener("click", () => {
-                // Copy only once: ignore further clicks until the feedback of this one is gone
-                if (busy.has(icon)) {
-                    return;
+                if (current === icon) {
+                    close();
+                } else {
+                    open(icon);
                 }
-                busy.add(icon);
-                copyText(icon.querySelector(".icon-name").textContent).then(
-                    () => showFeedback(icon, "Copied to clipboard!"),
-                    () => showFeedback(icon, "Could not copy"),
-                );
             });
         }
+
+        const copyWith = (button, getText, copiedMessage) => {
+            button.addEventListener("click", () => {
+                copyText(getText()).then(
+                    () => {
+                        resetCopyButtons();
+                        button.textContent = "Copied!";
+                        status.textContent = copiedMessage();
+                        feedbackTimer = setTimeout(() => {
+                            resetCopyButtons();
+                            status.textContent = "";
+                        }, 1500);
+                    },
+                    () => {
+                        resetCopyButtons();
+                        button.textContent = "Could not copy";
+                        status.textContent = "Could not copy";
+                        feedbackTimer = setTimeout(resetCopyButtons, 1500);
+                    },
+                );
+            });
+        };
+
+        copyWith(
+            copyNameButton,
+            () => current.querySelector(".icon-name").textContent,
+            () => `“${title.textContent}” copied to clipboard`,
+        );
+        copyWith(
+            copySvgButton,
+            // Inline SVGs need no namespace, but a copied one may be saved as a file of its own
+            () =>
+                current
+                    .querySelector("svg")
+                    .outerHTML.replace(
+                        /^<svg(?![^>]*\sxmlns=)/,
+                        '<svg xmlns="http://www.w3.org/2000/svg"',
+                    ),
+            () => `SVG of “${title.textContent}” copied to clipboard`,
+        );
+
+        closeButton.addEventListener("click", () =>
+            close({ restoreFocus: true }),
+        );
+
+        details.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                close({ restoreFocus: true });
+            }
+        });
+
+        // The number of icons per row changes with the width of the page
+        let resizeFrame = null;
+        window.addEventListener("resize", () => {
+            cancelAnimationFrame(resizeFrame);
+            resizeFrame = requestAnimationFrame(() => {
+                if (current) {
+                    details.remove();
+                    placeDetails();
+                }
+            });
+        });
     }
 
     const iconFilter = document.getElementById("icon-filter");
@@ -226,6 +389,8 @@ addEventListener("load", () => {
         iconFilter.closest(".icon-filter").after(result);
 
         const applyFilter = () => {
+            // The selected icon may be filtered out, and the rows change anyway
+            closeIconDetails();
             const value = iconFilter.value.trim();
             const query = value.toLowerCase();
             let shown = 0;

@@ -2646,21 +2646,173 @@ article p:has(> .badge:first-child):has(+ :is(h2, h3, h4)) {
     clip-path: inset(50%);
 }
 
-.icon-item .tooltip {
-    position: absolute;
-    inset: 0;
+.icon-item:hover {
+    background-color: var(--color-gray-700);
+}
+
+.icon-item.is-selected {
+    background-color: var(--color-blue-900);
+}
+
+.icon-details {
+    position: relative;
     display: flex;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    gap: 1.5rem;
     align-items: center;
-    justify-content: center;
-    color: var(--color-gray-900);
-    pointer-events: none;
-    user-select: none;
-    background-color: rgba(0, 0, 0, 0.8);
+    padding: 1.5rem;
+    background-color: var(--color-gray-800);
     border-radius: var(--border-radius);
 }
 
-.icon-item:hover {
+.icon-details-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: var(--color-gray-300);
+    cursor: default;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--border-radius);
+}
+
+.icon-details-close::before {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: auto;
+    content: "";
+    background-color: currentColor;
+    mask: url("../icons/svg/times.svg?v=2") center / contain no-repeat;
+}
+
+.icon-details-close:hover {
+    color: var(--color-gray-100);
     background-color: var(--color-gray-700);
+}
+
+.icon-details.is-entering {
+    animation: icon-details-in 0.2s ease-out;
+}
+
+@keyframes icon-details-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.25rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon-details.is-entering {
+        animation: none;
+    }
+}
+
+/* 16 × 16 icons drawn at 10 px per pixel, on a grid that shows each pixel: its outer lines are the border of the box */
+.icon-details-preview {
+    --pixel: 10px;
+    --grid-line: var(--color-gray-700);
+    flex: 0 0 auto;
+    width: calc(16 * var(--pixel) + 1px);
+    height: calc(16 * var(--pixel) + 1px);
+    color: var(--color-gray-100);
+    background-color: var(--color-white);
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--pixel) var(--pixel);
+}
+
+.icon-details-preview .icon {
+    display: block;
+    width: calc(16 * var(--pixel));
+    height: calc(16 * var(--pixel));
+    margin: 0.5px;
+}
+
+.icon-details-info {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+    padding-right: 1.5rem;
+}
+
+.icon-details-title {
+    margin: 0;
+    font-family: var(--font-family-mono);
+    font-size: 1.125rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.icon-details-title:focus {
+    outline: none;
+}
+
+/* The icon at the sizes it is used at, without the grid */
+.icon-details-sizes {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.icon-details-size {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+    margin: 0;
+}
+
+.icon-details-size > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-gray-100);
+    background-color: var(--color-white);
+    border-radius: var(--border-radius);
+}
+
+.icon-details-size .icon {
+    width: var(--size);
+    min-width: 0;
+    height: var(--size);
+    min-height: 0;
+}
+
+.icon-details-size figcaption {
+    font-size: 0.75rem;
+    color: var(--color-gray-300);
+}
+
+.icon-details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.icon-details-actions .button {
+    margin: 0;
+}
+
+.icon-details-copy {
+    color: var(--color-white);
+    background-color: var(--color-blue-500);
+    border-color: var(--color-blue-500);
+}
+
+.icon-details-copy:hover {
+    color: var(--color-white);
+    background-color: var(--color-blue-400);
+    border-color: var(--color-blue-400);
 }
 
 .icon-item .icon {
@@ -2674,6 +2826,11 @@ article p:has(> .badge:first-child):has(+ :is(h2, h3, h4)) {
     color: var(--color-gray-300);
     text-align: center;
     text-wrap: balance;
+}
+
+.icon-item.is-selected .icon,
+.icon-item.is-selected .icon-name {
+    color: var(--color-blue-300);
 }
 
 .badge {
