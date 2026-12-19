@@ -34,10 +34,12 @@ files:
         - .webp
         - .mp4
         - .webm
-cache:
-    enabled: true
 updates:
     ignore:
         - .htaccess
 images:
-    webpQuality: 92
+    webpQuality: 90
+cache:
+    stores:
+        pages:
+            enabled: true
